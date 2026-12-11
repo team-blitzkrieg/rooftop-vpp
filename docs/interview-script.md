@@ -1,5 +1,7 @@
 # Interview script: utility and installers (10 questions)
 
+> **Cancelled 11 Dec 2026 (Mithil).** No utility, government or installer interviews before the paper. Kept for the Feb 2027 pilot.
+
 Owner: Mithil Rajapakse. Written: 11 Nov 2026.
 Used for: November research stage (see `project-pipeline.md`, tasks R1 and R5).
 Target: 1 utility person (CEB or LECO) and at least 2 installers by Fri 27 Nov. Four interviews (2 and 2) is better.

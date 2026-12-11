@@ -1,0 +1,17 @@
+Data: SIMULATED.
+These figures are not measurements from a household meter.
+This command does not control any equipment.
+nMAE is MAE divided by the mean consumption_kw on the same rows
+
+test overall  baseline  n=1008  MAE 0.0888 kW  RMSE 0.1412 kW  nMAE 0.1318
+test overall  lightgbm  n=1008  MAE 0.0744 kW  RMSE 0.1085 kW  nMAE 0.1105
+test evening  baseline  n=126  MAE 0.1163 kW  RMSE 0.1552 kW  nMAE 0.0783
+test evening  lightgbm  n=126  MAE 0.0975 kW  RMSE 0.1256 kW  nMAE 0.0657
+test weekend  baseline  n=288  MAE 0.0864 kW  RMSE 0.1202 kW  nMAE 0.1108
+test weekend  lightgbm  n=288  MAE 0.0774 kW  RMSE 0.1072 kW  nMAE 0.0992
+
+LightGBM test MAE is 0.0744 kW. The baseline is 0.0888 kW. LightGBM is ahead on this run. On evening hours LightGBM is ahead of the baseline (0.0975 vs 0.1163 kW MAE). On weekend hours LightGBM is ahead of the baseline (0.0774 vs 0.0864 kW MAE).
+Model version: demand-lgbm-20261211T094211Z
+Git sha: 04f0e62651dadbd09dd379fad00c3042ac1bf437
+Experiment: forecasting\results\model_demand\demand-lgbm-20261211T094211Z\experiment.json
+Forecasts: forecasting\results\fc_demand\demand-lgbm-20261211T094211Z

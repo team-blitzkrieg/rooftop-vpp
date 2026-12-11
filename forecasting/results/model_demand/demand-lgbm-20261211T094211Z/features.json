@@ -1,0 +1,12 @@
+[
+  "hour",
+  "day_of_year",
+  "day_of_week",
+  "is_weekend",
+  "is_holiday",
+  "temp_c",
+  "lag_24h_kw",
+  "lag_168h_kw",
+  "recent_kw",
+  "demand_scale_kw"
+]

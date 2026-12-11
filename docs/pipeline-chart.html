@@ -48,6 +48,7 @@
   .bar.todo { background:var(--todo); color:var(--todo-t); }
   .bar.doing { background:var(--doing); color:var(--doing-t); }
   .bar.done { background:var(--done); color:var(--done-t); }
+  .bar.cancel { background:transparent; color:var(--sub); border:1px dashed var(--line); text-decoration:line-through; }
   .bar.block { background:var(--block); color:var(--block-t); font-weight:600; outline:2px solid rgba(217,48,37,.25); }
   .bar:hover { filter:brightness(.95); z-index:10; }
   h2 { font-size:16px; margin: 28px 0 8px; }
@@ -62,7 +63,7 @@
 <body>
 <div class="wrap">
   <h1>Pipeline to the concept paper</h1>
-  <p class="sub">11 Nov to 31 Dec 2026. Each bar is a task, placed by date and by owner. Hover a bar for what "done" means. Source of truth: <code>project-pipeline.md</code>.</p>
+  <p class="sub">11 Nov to 31 Dec 2026. Each bar is a task, placed by date and by owner. Hover a bar for what "done" means. Source of truth: <code>project-pipeline.md</code>. Statuses checked 11 Dec.</p>
 
   <div class="legend">
     <span><i class="sw" style="background:var(--block)"></i> Red: major blocker (if late, work after it stops)</span>
@@ -83,7 +84,7 @@
       <tr><td><span class="tag">R1</span> Interviews (3 or more)</td><td>Fri 27 Nov</td><td>We do not know the pilot approval path or the real inverter mix. Gate 1 fails.</td></tr>
       <tr><td><span class="tag">R4</span> Tariff table, verified</td><td>Fri 20 Nov</td><td>The scheduler and savings report have no verified numbers.</td></tr>
       <tr><td><span class="tag">T3</span> Order parts</td><td>Fri 27 Nov</td><td>Parts arrive after mid-December. No real inverter read before the paper.</td></tr>
-      <tr><td><span class="tag">B1</span> 50-home simulation, no control</td><td>Sat 12 Dec</td><td>The main result of the paper (overload hours) does not exist.</td></tr>
+      <tr><td><span class="tag" style="background:#5cbf7a">B1</span> 50-home simulation, no control</td><td>Done 11 Nov</td><td>First results exist. Feeder values are assumptions until the utility interview.</td></tr>
       <tr><td><span class="tag">B3</span> Control result: with and without</td><td>Fri 18 Dec</td><td>No with-and-without comparison. The paper has no core result.</td></tr>
       <tr><td><span class="tag">W10</span> Submit</td><td>Tue 29 Dec</td><td>Missing the 31 Dec deadline.</td></tr>
     </tbody>
@@ -107,7 +108,7 @@
 (function () {
   var START = new Date(2026, 10, 11);   // 11 Nov 2026
   var END   = new Date(2026, 11, 31);   // 31 Dec 2026
-  var TODAY = new Date(2026, 10, 11);
+  var TODAY = new Date(2026, 11, 11);
   function d(m, day) { return new Date(2026, m - 1, day); }
   function days(a, b) { return Math.round((b - a) / 86400000); }
 
@@ -115,43 +116,43 @@
   var tasks = [
     // Mithil
     { lane: 0, id: "D2", t: "Pilot home facts",         s: d(11,11), e: d(11,14), st: "block", tip: "Done when the fact sheet is filled in." },
-    { lane: 0, id: "D3", t: "Book interviews",          s: d(11,11), e: d(11,13), st: "todo",  tip: "Done when 4 interview dates are in the calendar." },
+    { lane: 0, id: "D3", t: "Book interviews",          s: d(11,11), e: d(11,13), st: "cancel",  tip: "Done when 4 interview dates are in the calendar." },
     { lane: 0, id: "D4", t: "Paper rules",              s: d(11,11), e: d(11,13), st: "done",  tip: "Done when length, format, judging criteria and how to submit are saved." },
     { lane: 0, id: "D5", t: "Check Net Plus rates",     s: d(11,11), e: d(11,18), st: "done",  tip: "Done when each rate statement is confirmed in a primary source." },
-    { lane: 0, id: "R2", t: "Inverter counts request",  s: d(11,16), e: d(11,16), st: "todo",  tip: "Done when the request is sent to CEB, LECO and SLSEA." },
-    { lane: 0, id: "R1", t: "Interviews (3 or more)",   s: d(11,16), e: d(11,27), st: "block", tip: "Done when 3+ note sheets are filed, no personal data." },
+    { lane: 0, id: "R2", t: "Inverter counts request",  s: d(11,16), e: d(11,16), st: "cancel",  tip: "Done when the request is sent to CEB, LECO and SLSEA." },
+    { lane: 0, id: "R1", t: "Interviews (3 or more)",   s: d(11,16), e: d(11,27), st: "cancel", tip: "Done when 3+ note sheets are filed, no personal data." },
     { lane: 0, id: "R5", t: "CEB settings table",       s: d(11,16), e: d(11,27), st: "done",  tip: "Done when the table is saved in fault-detect/ with source." },
     { lane: 0, id: "B1", t: "50-home simulation",       s: d(11,30), e: d(12,12), st: "done", tip: "Done when the script runs end to end and overload hours with no control are saved." },
     { lane: 0, id: "B4", t: "Fault + settings check v0",s: d(12,1),  e: d(12,15), st: "done",  tip: "Done when it flags a seeded fault and not a normal day." },
-    { lane: 0, id: "W1", t: "Outline",                  s: d(12,14), e: d(12,15), st: "doing",  tip: "Done when each section has an owner." },
-    { lane: 0, id: "W2", t: "Draft sections",           s: d(12,14), e: d(12,18), st: "todo",  tip: "Done when sections 1, 2, 6, 7, 9 have draft text." },
+    { lane: 0, id: "W1", t: "Outline",                  s: d(12,14), e: d(12,15), st: "done",  tip: "Done when each section has an owner." },
+    { lane: 0, id: "W2", t: "Draft sections",           s: d(12,14), e: d(12,18), st: "doing",  tip: "Done when sections 1, 2, 6, 7, 9 have draft text." },
     { lane: 0, id: "W6", t: "Number check",             s: d(12,21), e: d(12,21), st: "todo",  tip: "Done when every number has a source or file." },
     { lane: 0, id: "W7", t: "Draft to mentor",          s: d(12,22), e: d(12,22), st: "todo",  tip: "Done when the mentor has the full draft." },
     { lane: 0, id: "W10", t: "SUBMIT",                  s: d(12,29), e: d(12,29), st: "block", tip: "Done when the submission confirmation is saved." },
 
     // Tatiana
-    { lane: 1, id: "T1", t: "Parts inventory",          s: d(11,11), e: d(11,13), st: "todo",  tip: "Done when the inventory table is filled in with a photo." },
-    { lane: 1, id: "T2", t: "Approve parts list",       s: d(11,16), e: d(11,20), st: "todo",  tip: "Done when the list has local quotes from 2 shops and Mithil signs the budget." },
-    { lane: 1, id: "T4", t: "Manuals + register docs",  s: d(11,16), e: d(11,27), st: "todo",  tip: "Done when the register list and read method are found for 3 brands." },
-    { lane: 1, id: "T3", t: "Order parts",              s: d(11,23), e: d(11,27), st: "block", tip: "Done when the order is placed and the arrival date is known." },
-    { lane: 1, id: "TS", t: "Inverter simulator",       s: d(11,30), e: d(12,4),  st: "todo",  tip: "Done when the reader runs against the simulator on a laptop." },
-    { lane: 1, id: "B5", t: "First real read",          s: d(12,7),  e: d(12,11), st: "todo",  tip: "Only if permission and parts are ready. Done when one real value matches the inverter display." },
-    { lane: 1, id: "B6", t: "Bench tests + install notes", s: d(12,14), e: d(12,18), st: "todo", tip: "Done when test results are a pass/fail table and a technician can follow the notes." },
-    { lane: 1, id: "W4", t: "Draft Edge Unit section",  s: d(12,14), e: d(12,18), st: "todo",  tip: "Done when the text has a block diagram and the tier table." },
+    { lane: 1, id: "T1", t: "Parts inventory",          s: d(11,11), e: d(11,13), st: "cancel",  tip: "Done when the inventory table is filled in with a photo." },
+    { lane: 1, id: "T2", t: "Approve parts list",       s: d(11,16), e: d(11,20), st: "cancel",  tip: "Done when the list has local quotes from 2 shops and Mithil signs the budget." },
+    { lane: 1, id: "T4", t: "Manuals + register docs",  s: d(11,16), e: d(11,27), st: "cancel",  tip: "Done when the register list and read method are found for 3 brands." },
+    { lane: 1, id: "T3", t: "Order parts",              s: d(11,23), e: d(11,27), st: "cancel", tip: "Done when the order is placed and the arrival date is known." },
+    { lane: 1, id: "TS", t: "Inverter simulator",       s: d(11,30), e: d(12,4),  st: "cancel",  tip: "Done when the reader runs against the simulator on a laptop." },
+    { lane: 1, id: "B5", t: "First real read",          s: d(12,7),  e: d(12,11), st: "done",  tip: "Only if permission and parts are ready. Done when one real value matches the inverter display." },
+    { lane: 1, id: "T5", t: "Bench tests + install notes", s: d(12,14), e: d(12,18), st: "cancel", tip: "Done when test results are a pass/fail table and a technician can follow the notes." },
+    { lane: 1, id: "W4", t: "Draft Edge Unit section",  s: d(12,14), e: d(12,18), st: "doing",  tip: "Done when the text has a block diagram and the tier table." },
 
     // Senesh
-    { lane: 2, id: "S1", t: "Tests run",                s: d(11,11), e: d(11,16), st: "todo",  tip: "Done when python -m pytest runs and passes." },
+    { lane: 2, id: "S1", t: "Tests run",                s: d(11,11), e: d(11,16), st: "done",  tip: "Done when python -m pytest runs and passes." },
     { lane: 2, id: "R4", t: "Tariff table, verified",   s: d(11,11), e: d(11,20), st: "block", tip: "Draft by Wed 18 Nov. Mithil verifies by Fri 20 Nov. Every number has a source and date." },
-    { lane: 2, id: "D6", t: "App P0 fixes",             s: d(11,11), e: d(12,4),  st: "todo",  tip: "Done when items 1-12 in ui-ux-changes.md are ticked and screens re-exported." },
-    { lane: 2, id: "S3", t: "Baseline forecast score",  s: d(11,16), e: d(11,27), st: "todo",  tip: "Done when the score table is saved." },
+    { lane: 2, id: "D6", t: "App P0 fixes",             s: d(11,11), e: d(12,4),  st: "doing",  tip: "Done when items 1-12 in ui-ux-changes.md are ticked and screens re-exported." },
+    { lane: 2, id: "S3", t: "Baseline forecast score",  s: d(11,16), e: d(11,27), st: "done",  tip: "Done when the score table is saved." },
     { lane: 2, id: "B2", t: "Scheduler v0",             s: d(11,23), e: d(12,12), st: "todo",  tip: "Done when 5 test cases pass, including a Net Plus case that says no saving from timing." },
-    { lane: 2, id: "S5", t: "Improved forecast",        s: d(12,1),  e: d(12,6),  st: "todo",  tip: "Done when it beats the baseline, or we report that it does not." },
+    { lane: 2, id: "S5", t: "Improved forecast",        s: d(12,1),  e: d(12,6),  st: "done",  tip: "Done when it beats the baseline, or we report that it does not." },
     { lane: 2, id: "B7", t: "Utility dashboard screens",s: d(12,1),  e: d(12,11), st: "todo",  tip: "Done when 4 screens are exported." },
     { lane: 2, id: "B8", t: "P1 app fixes + user tests",s: d(12,7),  e: d(12,18), st: "todo",  tip: "Done when items 13-24 are done or logged and test notes list the top 5 confusions." },
-    { lane: 2, id: "W3", t: "Draft results + figures",  s: d(12,14), e: d(12,20), st: "todo",  tip: "Done when sections 4 and 5 and the charts are drafted." },
+    { lane: 2, id: "W3", t: "Draft results + figures",  s: d(12,14), e: d(12,20), st: "doing",  tip: "Done when sections 4 and 5 and the charts are drafted." },
 
     // Together
-    { lane: 3, id: "D1", t: "Scope confirmed (Option C)", s: d(11,11), e: d(11,20), st: "doing", tip: "Option C chosen by Mithil. Done when Tatiana, Senesh and the mentor confirm." },
+    { lane: 3, id: "D1", t: "Scope confirmed (Option C)", s: d(11,11), e: d(11,20), st: "done", tip: "Option C chosen by Mithil. Done when Tatiana, Senesh and the mentor confirm." },
     { lane: 3, id: "S4", t: "Demand profile",           s: d(11,30), e: d(12,4),  st: "done",  tip: "Mithil + Senesh. Done when a labelled synthetic profile exists." },
     { lane: 3, id: "B3", t: "Control result (with / without)", s: d(12,7), e: d(12,18), st: "doing", tip: "Mithil + Senesh. Done when a table and chart show overload hours with and without control." },
     { lane: 3, id: "W8", t: "Fix mentor comments",      s: d(12,23), e: d(12,27), st: "todo",  tip: "Done when the comment list is cleared." },
@@ -160,7 +161,7 @@
 
   var lanes = [
     { name: "Mithil", sub: "interviews, simulation, paper" },
-    { name: "Tatiana", sub: "Edge Unit" },
+    { name: "Mithil", sub: "Edge Unit (was Tatiana)" },
     { name: "Senesh", sub: "data, scheduler, app" },
     { name: "Together", sub: "decisions, joint work" }
   ];
@@ -244,7 +245,7 @@
     l.innerHTML = "<b>" + text + "</b>"; inner.appendChild(l);
   }
   gates.forEach(function (g) { line("gate", g.dt, g.n); });
-  line("today", TODAY, "Today 11 Nov");
+  line("today", TODAY, "Today 11 Dec");
   line("deadline", END, "Deadline 31 Dec");
 })();
 </script>

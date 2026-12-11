@@ -6,7 +6,7 @@ Written: 11 Nov 2026. These are real tasks, saved so they are not lost. Do not s
 
 ## 1. The prediction model (Mithil wants to contribute)
 
-Status: not started. Planned in the pipeline as tasks S2, S3, S5 (Senesh leads, Mithil contributes). Details here are for when you pick it up.
+Status (11 Dec 2026): S3 and S5 done on SIMULATED data, scores in `forecasting/results/README.md`. S2 plan written in `forecasting/README.md`. No real-roof score yet.
 
 ### What we predict
 
@@ -55,5 +55,5 @@ Status: not started. Planned in the pipeline as tasks S2, S3, S5 (Senesh leads, 
 | Sinhala and Tamil | Before pilot | Senesh | Needs translation help |
 | Data protection review of consent and retention | Before recruiting homes | Mithil | Ask university or mentor who can review |
 | Cheaper production board (ESP32-class) | After pilot | Tatiana | Only if pilot proves the need |
-| Battery dispatch for Net Plus homes with storage | After pilot | Senesh + Mithil | Depends on the prioritized-period rule |
+| Battery dispatch for Net Plus homes with storage | Not planned | Senesh + Mithil | No tariff pays for it below 250 kW today. Revisit only if PUCSL extends the battery tariff (`facts-check.md`). |
 | Installer grading or certification idea (PUCSL names the gap) | After paper | Mithil | Could be a later add-on |
