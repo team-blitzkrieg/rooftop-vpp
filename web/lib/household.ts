@@ -1,5 +1,8 @@
 import { isStale, type ForecastRow } from "@/lib/forecast";
 
+/** Seeded stand-in for a Pi. Readings for this site are SIMULATED. */
+export const DEMO_SIM_SITE = "demo-sim";
+
 export type SiteDetail = {
   site_id: string;
   name: string | null;
@@ -273,8 +276,8 @@ export function buildSnapshot(
   } else if (!live) {
     bannerTitle = stale ? "Forecast is stale" : "No forecast for this hour";
     bannerBody = issuedAt
-      ? `Showing the latest forecast, issued ${formatUpdated(issuedAt, now.getTime()).replace(/^Updated /, "")}. These are not live meter readings.`
-      : "Showing the latest forecast. These are not live meter readings.";
+      ? `Showing the latest forecast, issued ${formatUpdated(issuedAt, now.getTime()).replace(/^Updated /, "")}. These are not live meter readings. The edge design keeps up to 7 days and uploads on reconnect. This app cannot see that buffer.`
+      : "Showing the latest forecast. These are not live meter readings. The edge design keeps up to 7 days and uploads on reconnect. This app cannot see that buffer.";
   }
 
   return {
