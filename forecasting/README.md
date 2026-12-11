@@ -106,3 +106,7 @@ Training, validation and test are whole issue-days in time order. About 70% trai
 - The baseline is not the PVWatts series in `data/processed/pv_simulated/`. Do not mix the two up when quoting an error.
 - No search over LightGBM parameters. `num_threads` is 1 so a rerun is closer to repeatable.
 - Pooled MAE is in kW, so a 10 kW roof counts for more than a 3 kW roof. nMAE divides by the mean nameplate on those rows.
+
+## Scores (11 Dec 2026)
+
+Saved in `results/README.md` (SIMULATED data). PV MAE 0.0589 kW vs baseline 0.0901 kW; demand MAE 0.0744 kW vs 0.0888 kW.

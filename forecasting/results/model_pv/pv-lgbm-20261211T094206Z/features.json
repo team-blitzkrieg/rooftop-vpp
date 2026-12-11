@@ -1,0 +1,18 @@
+[
+  "hour",
+  "day_of_year",
+  "solar_zenith_deg",
+  "solar_azimuth_deg",
+  "solar_elevation_deg",
+  "ghi_wm2",
+  "dni_wm2",
+  "dhi_wm2",
+  "cloud_cover_pct",
+  "temp_c",
+  "lag_24h_norm",
+  "lag_48h_norm",
+  "recent_norm",
+  "system_kw",
+  "tilt_deg",
+  "azimuth_deg"
+]

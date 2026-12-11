@@ -1,0 +1,232 @@
+{
+  "project": "Rooftops to Power Plant",
+  "model_version": "pv-lgbm-20261211T094206Z",
+  "git_sha": "04f0e62651dadbd09dd379fad00c3042ac1bf437",
+  "forecast_target": "pv",
+  "data_label": "SIMULATED",
+  "controls_equipment": false,
+  "timezone": "Asia/Colombo",
+  "target": "pv_kw / system_kw during training; saved forecasts are AC kW",
+  "baseline": {
+    "name": "poa_times_system_kw_times_loss",
+    "loss_factor": 0.85,
+    "loss_factor_fitted": false,
+    "library": "pvlib",
+    "transposition": "isotropic"
+  },
+  "data_window": {
+    "start": "2024-06-01T00:00:00+05:30",
+    "end": "2024-08-29T23:00:00+05:30",
+    "n_rows": 6480,
+    "rows_dropped_missing_weather": 0,
+    "n_sites": 3,
+    "sites": [
+      "home-dehiwala",
+      "home-moratuwa",
+      "home-nugegoda"
+    ],
+    "resolution": "hourly"
+  },
+  "split": {
+    "rule": "Issue days stay whole. They are ordered in time and not shuffled. The last training day is before the first validation day, and the last validation day is before the first test day.",
+    "train_fraction": 0.7,
+    "val_fraction": 0.15,
+    "train": {
+      "n_issues": 63,
+      "first": "2024-06-01T00:00:00+05:30",
+      "last": "2024-08-02T00:00:00+05:30"
+    },
+    "val": {
+      "n_issues": 13,
+      "first": "2024-08-03T00:00:00+05:30",
+      "last": "2024-08-15T00:00:00+05:30"
+    },
+    "test": {
+      "n_issues": 14,
+      "first": "2024-08-16T00:00:00+05:30",
+      "last": "2024-08-29T00:00:00+05:30"
+    }
+  },
+  "features": [
+    "hour",
+    "day_of_year",
+    "solar_zenith_deg",
+    "solar_azimuth_deg",
+    "solar_elevation_deg",
+    "ghi_wm2",
+    "dni_wm2",
+    "dhi_wm2",
+    "cloud_cover_pct",
+    "temp_c",
+    "lag_24h_norm",
+    "lag_48h_norm",
+    "recent_norm",
+    "system_kw",
+    "tilt_deg",
+    "azimuth_deg"
+  ],
+  "params": {
+    "objective": "regression",
+    "metric": "l1",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_child_samples": 20,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.9,
+    "bagging_freq": 1,
+    "verbosity": -1,
+    "seed": 7,
+    "num_threads": 1,
+    "force_row_wise": true,
+    "deterministic": true
+  },
+  "n_estimators_requested": 400,
+  "best_iteration": 175,
+  "early_stopping_rounds": 40,
+  "metrics": {
+    "train": {
+      "overall": {
+        "baseline": {
+          "n": 4536,
+          "mae_kw": 0.08399965917357477,
+          "rmse_kw": 0.17448064665748128,
+          "nmae": 0.013999943195595796
+        },
+        "lightgbm": {
+          "n": 4536,
+          "mae_kw": 0.0363896164021164,
+          "rmse_kw": 0.0714147098476768,
+          "nmae": 0.0060649360670194
+        }
+      },
+      "cloudy": {
+        "baseline": {
+          "n": 835,
+          "mae_kw": 0.12263881013503317,
+          "rmse_kw": 0.174265805777742,
+          "nmae": 0.01899525254363804
+        },
+        "lightgbm": {
+          "n": 835,
+          "mae_kw": 0.07724467065868264,
+          "rmse_kw": 0.10832947807664949,
+          "nmae": 0.011964255240215174
+        }
+      },
+      "midday": {
+        "baseline": {
+          "n": 567,
+          "mae_kw": 0.23859542690024801,
+          "rmse_kw": 0.3315088415449999,
+          "nmae": 0.03976590448337467
+        },
+        "lightgbm": {
+          "n": 567,
+          "mae_kw": 0.06993086419753085,
+          "rmse_kw": 0.10176512259299274,
+          "nmae": 0.011655144032921809
+        }
+      }
+    },
+    "val": {
+      "overall": {
+        "baseline": {
+          "n": 936,
+          "mae_kw": 0.08998823852641731,
+          "rmse_kw": 0.1880514644252505,
+          "nmae": 0.014998039754402885
+        },
+        "lightgbm": {
+          "n": 936,
+          "mae_kw": 0.06422852564102564,
+          "rmse_kw": 0.13082154556565992,
+          "nmae": 0.010704754273504273
+        }
+      },
+      "cloudy": {
+        "baseline": {
+          "n": 156,
+          "mae_kw": 0.13780348971313375,
+          "rmse_kw": 0.19816330067920687,
+          "nmae": 0.021326730550842127
+        },
+        "lightgbm": {
+          "n": 156,
+          "mae_kw": 0.12425705128205126,
+          "rmse_kw": 0.18387396760155705,
+          "nmae": 0.019230257936507934
+        }
+      },
+      "midday": {
+        "baseline": {
+          "n": 117,
+          "mae_kw": 0.24951435260378055,
+          "rmse_kw": 0.337220202983765,
+          "nmae": 0.041585725433963425
+        },
+        "lightgbm": {
+          "n": 117,
+          "mae_kw": 0.16581282051282054,
+          "rmse_kw": 0.23778556076007415,
+          "nmae": 0.027635470085470088
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "baseline": {
+          "n": 1008,
+          "mae_kw": 0.09009479314242194,
+          "rmse_kw": 0.17766824766995323,
+          "nmae": 0.015015798857070323
+        },
+        "lightgbm": {
+          "n": 1008,
+          "mae_kw": 0.05889672619047619,
+          "rmse_kw": 0.11435362017194109,
+          "nmae": 0.009816121031746032
+        }
+      },
+      "cloudy": {
+        "baseline": {
+          "n": 144,
+          "mae_kw": 0.1359864735242152,
+          "rmse_kw": 0.1784168350381559,
+          "nmae": 0.020656173193551675
+        },
+        "lightgbm": {
+          "n": 144,
+          "mae_kw": 0.12249027777777778,
+          "rmse_kw": 0.15995501494343825,
+          "nmae": 0.018606118143459915
+        }
+      },
+      "midday": {
+        "baseline": {
+          "n": 126,
+          "mae_kw": 0.24915155605294917,
+          "rmse_kw": 0.3249517889108837,
+          "nmae": 0.04152525934215819
+        },
+        "lightgbm": {
+          "n": 126,
+          "mae_kw": 0.14169444444444446,
+          "rmse_kw": 0.19710421645123968,
+          "nmae": 0.023615740740740743
+        }
+      }
+    }
+  },
+  "nmae_definition": "MAE in kW divided by the mean system_kw on the same rows",
+  "cloudy_definition": "Daylight hours (solar elevation > 0) on issue-days whose daylight forecast cloud cover averages at least 60 percent.",
+  "midday_definition": "Local hours 11, 12 and 13 in Asia/Colombo",
+  "lightgbm_beats_baseline_on_test_mae": true,
+  "verdict": "LightGBM test MAE is 0.0589 kW. The baseline is 0.0901 kW. LightGBM is ahead on this run. On cloudy hours LightGBM is ahead of the baseline (0.1225 vs 0.1360 kW MAE). On midday hours LightGBM is ahead of the baseline (0.1417 vs 0.2492 kW MAE).",
+  "library_versions": {
+    "pvlib": "0.16.1",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "lightgbm": "4.7.0"
+  },
+  "note": "SIMULATED means the target was generated, not read from an inverter. A lower error on that series is not a result about the pilot homes. This run did not send a setpoint to any device."
+}

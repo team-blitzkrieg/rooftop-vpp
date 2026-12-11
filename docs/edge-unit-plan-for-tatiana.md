@@ -1,5 +1,9 @@
 # Edge Unit: parts and to-do list for Tatiana
 
+> **11 Dec 2026:** Tatiana is unavailable (internship). Mithil owns this plan. For the paper only the design text (W4) is needed, from `edge-unit/diagrams/` and `edge-unit-budget.xlsx`. Inventory, ordering, simulator and bench tests (T1-T5) move to Feb pilot prep.
+>
+> **CAD (added 11 Dec):** a Fusion assembly from GrabCAD models is planned. Parts list with links and steps: `edge-unit/cad/README.md`.
+
 Owner: Tatiana Armstrong (mechatronics), with Mithil Rajapakse (electrical).
 Written: 11 Nov 2026.
 
@@ -136,7 +140,7 @@ Do these in order. Planning and paper work first. **No building and no purchase 
 | 3 | **Download manuals and the Modbus register document** for the pilot inverter and the next two likely brands. Put links (not files with private data) in `edge-unit/README.md`. | Fri 27 Nov | For each brand: register list located, and a note on "how do we read it" (network or RS485). |
 | 4 | **Approve the parts list.** Use the inventory and section 3. Mark each part: have / buy / skip. Mithil signs off the budget. | Fri 20 Nov | Signed list with local price quotes from at least 2 shops. |
 | 5 | **Order parts** (only after step 4). Ask suppliers for the delivery time. | Fri 27 Nov | Order placed. Arrival date known. Target: parts in hand by 11 Dec. |
-| 6 | **Write the inverter simulator** (fake Modbus inverter in Python) and the register-map file format. Share it with Senesh. | Fri 4 Dec | Reader runs against the simulator on a laptop. |
+| 6 | **Done 11 Dec (Mithil): `edge_agent/` + `tests/test_edge_agent.py`.** **Write the inverter simulator** (fake Modbus inverter in Python) and the register-map file format. Share it with Senesh. | Fri 4 Dec | Reader runs against the simulator on a laptop. |
 | 7 | **First real read.** With the Pi (or a laptop and the adapter), read one register from the pilot inverter. Read-only. Log it. | Fri 11 Dec (only if permission and parts are ready) | One real value matches the inverter display. |
 | 8 | **Bench test list** for store-and-forward, power cut, and update rollback (section 5 rules 5, 8, 9). | Fri 18 Dec | Test results in a table, pass or fail. |
 | 9 | **Wiring and install notes** for a technician (RS485 pins, termination, grounding at one end only, QR label). One page with photos. | Fri 18 Dec | A technician who has not seen the unit can follow it. |

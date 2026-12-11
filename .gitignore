@@ -70,3 +70,13 @@ data/raw/*
 data/processed/*
 !data/processed/.gitkeep
 !data/processed/pv_simulated/
+
+# Edge Unit CAD downloads (third-party licences) and browser profile
+edge-unit/cad/parts/
+edge-unit/cad/tools/node_modules/
+edge-unit/cad/tools/.grabcad-profile/
+# Whole-assembly STEP bundles third-party GrabCAD geometry (licences vary); regenerate with the Fusion script
+edge-unit/cad/results/*.step
+# Regenerable forecast run output (scores, README and models are kept)
+forecasting/results/fc_*/
+forecasting/results/work_*/
