@@ -1,0 +1,20 @@
+# Edge Unit agent config. Copy to /etc/edge-agent.toml, chmod 600.
+api_url = "https://YOUR-API-HOST"
+# device_key = "..."   # or set EDGE_DEVICE_KEY in /etc/edge-agent.env
+buffer_path = "/var/lib/edge-agent/queue.sqlite"
+health_path = "/var/lib/edge-agent/health.json"
+
+# Tier 1: the inverter. RS485 through the isolated USB adapter, or TCP via the dongle.
+[inverter]
+map = "huawei_sun2000"
+serial_port = "/dev/ttyUSB0"     # or: host = "192.168.1.50"
+baudrate = 9600
+unit_id = 1
+allow_unverified_map = false     # set true only after checking the addresses on the pilot unit
+
+# Tier 2 only: the grid meter (SDM120) on the same or a second RS485 line.
+# [meter]
+# map = "sdm120"
+# serial_port = "/dev/ttyUSB1"
+# baudrate = 9600
+# unit_id = 1

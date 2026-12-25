@@ -1,0 +1,226 @@
+{
+  "project": "Rooftops to Power Plant",
+  "model_version": "demand-lgbm-20261211T094211Z",
+  "git_sha": "04f0e62651dadbd09dd379fad00c3042ac1bf437",
+  "forecast_target": "demand",
+  "data_label": "SIMULATED",
+  "controls_equipment": false,
+  "timezone": "Asia/Colombo",
+  "target": "consumption_kw during training; saved forecasts are kW",
+  "baseline": {
+    "name": "same_hour_similar_day",
+    "lookback_days": 28,
+    "similar_days": "weekday with weekdays, weekend with weekends",
+    "loss_factor": null,
+    "loss_factor_fitted": false
+  },
+  "data_window": {
+    "start": "2024-06-01T00:00:00+05:30",
+    "end": "2024-08-29T23:00:00+05:30",
+    "n_rows": 6480,
+    "rows_dropped_missing_weather": 0,
+    "n_sites": 3,
+    "sites": [
+      "home-dehiwala",
+      "home-moratuwa",
+      "home-nugegoda"
+    ],
+    "resolution": "hourly"
+  },
+  "split": {
+    "rule": "Issue days stay whole. They are ordered in time and not shuffled. The last training day is before the first validation day, and the last validation day is before the first test day.",
+    "train_fraction": 0.7,
+    "val_fraction": 0.15,
+    "train": {
+      "n_issues": 63,
+      "first": "2024-06-01T00:00:00+05:30",
+      "last": "2024-08-02T00:00:00+05:30"
+    },
+    "val": {
+      "n_issues": 13,
+      "first": "2024-08-03T00:00:00+05:30",
+      "last": "2024-08-15T00:00:00+05:30"
+    },
+    "test": {
+      "n_issues": 14,
+      "first": "2024-08-16T00:00:00+05:30",
+      "last": "2024-08-29T00:00:00+05:30"
+    }
+  },
+  "features": [
+    "hour",
+    "day_of_year",
+    "day_of_week",
+    "is_weekend",
+    "is_holiday",
+    "temp_c",
+    "lag_24h_kw",
+    "lag_168h_kw",
+    "recent_kw",
+    "demand_scale_kw"
+  ],
+  "params": {
+    "objective": "regression",
+    "metric": "l1",
+    "learning_rate": 0.05,
+    "num_leaves": 31,
+    "min_child_samples": 20,
+    "feature_fraction": 0.9,
+    "bagging_fraction": 0.9,
+    "bagging_freq": 1,
+    "verbosity": -1,
+    "seed": 7,
+    "num_threads": 1,
+    "force_row_wise": true,
+    "deterministic": true
+  },
+  "n_estimators_requested": 400,
+  "best_iteration": 400,
+  "early_stopping_rounds": 40,
+  "metrics": {
+    "train": {
+      "overall": {
+        "baseline": {
+          "n": 4392,
+          "mae_kw": 0.0859711708657634,
+          "rmse_kw": 0.12612166709977304,
+          "nmae": 0.1281889099814998
+        },
+        "lightgbm": {
+          "n": 4392,
+          "mae_kw": 0.032651571038251365,
+          "rmse_kw": 0.04277597462371965,
+          "nmae": 0.04868573102386097
+        }
+      },
+      "evening": {
+        "baseline": {
+          "n": 549,
+          "mae_kw": 0.11162979689537526,
+          "rmse_kw": 0.15079102882841025,
+          "nmae": 0.07532586044701471
+        },
+        "lightgbm": {
+          "n": 549,
+          "mae_kw": 0.03664553734061931,
+          "rmse_kw": 0.04670667332762347,
+          "nmae": 0.024727776171737496
+        }
+      },
+      "weekend": {
+        "baseline": {
+          "n": 1224,
+          "mae_kw": 0.08008163379240585,
+          "rmse_kw": 0.11701356639845314,
+          "nmae": 0.10211872010186539
+        },
+        "lightgbm": {
+          "n": 1224,
+          "mae_kw": 0.032442401960784316,
+          "rmse_kw": 0.042195766038414656,
+          "nmae": 0.04136999219888184
+        }
+      }
+    },
+    "val": {
+      "overall": {
+        "baseline": {
+          "n": 936,
+          "mae_kw": 0.06424338942307692,
+          "rmse_kw": 0.08984752009261879,
+          "nmae": 0.09491171803183053
+        },
+        "lightgbm": {
+          "n": 936,
+          "mae_kw": 0.06720512820512821,
+          "rmse_kw": 0.09014157833818502,
+          "nmae": 0.09928732334609519
+        }
+      },
+      "evening": {
+        "baseline": {
+          "n": 117,
+          "mae_kw": 0.07772226495726497,
+          "rmse_kw": 0.10633908179291295,
+          "nmae": 0.0520002367414766
+        },
+        "lightgbm": {
+          "n": 117,
+          "mae_kw": 0.09414700854700855,
+          "rmse_kw": 0.1261755506136176,
+          "nmae": 0.06298924427431589
+        }
+      },
+      "weekend": {
+        "baseline": {
+          "n": 288,
+          "mae_kw": 0.058965755208333324,
+          "rmse_kw": 0.0787709462298351,
+          "nmae": 0.07600094474558551
+        },
+        "lightgbm": {
+          "n": 288,
+          "mae_kw": 0.06437118055555556,
+          "rmse_kw": 0.08450958915840394,
+          "nmae": 0.08296799590416315
+        }
+      }
+    },
+    "test": {
+      "overall": {
+        "baseline": {
+          "n": 1008,
+          "mae_kw": 0.08875646825396825,
+          "rmse_kw": 0.14124541964053927,
+          "nmae": 0.13181480853401115
+        },
+        "lightgbm": {
+          "n": 1008,
+          "mae_kw": 0.07438015873015873,
+          "rmse_kw": 0.10852545537469867,
+          "nmae": 0.11046413376533692
+        }
+      },
+      "evening": {
+        "baseline": {
+          "n": 126,
+          "mae_kw": 0.1162501984126984,
+          "rmse_kw": 0.1552329980462932,
+          "nmae": 0.07831753529162035
+        },
+        "lightgbm": {
+          "n": 126,
+          "mae_kw": 0.09751111111111113,
+          "rmse_kw": 0.12559538650408741,
+          "nmae": 0.06569304818438368
+        }
+      },
+      "weekend": {
+        "baseline": {
+          "n": 288,
+          "mae_kw": 0.08642204861111111,
+          "rmse_kw": 0.12015313201687063,
+          "nmae": 0.11081777337288828
+        },
+        "lightgbm": {
+          "n": 288,
+          "mae_kw": 0.0773548611111111,
+          "rmse_kw": 0.1072441542048382,
+          "nmae": 0.09919104679497538
+        }
+      }
+    }
+  },
+  "nmae_definition": "MAE in kW divided by the mean consumption_kw on the same rows",
+  "evening_definition": "Local timestamps from 18:30 inclusive to 22:00 exclusive. On an hourly series that is 19:00, 20:00 and 21:00.",
+  "weekend_definition": "Saturday and Sunday in Asia/Colombo, all hours.",
+  "lightgbm_beats_baseline_on_test_mae": true,
+  "verdict": "LightGBM test MAE is 0.0744 kW. The baseline is 0.0888 kW. LightGBM is ahead on this run. On evening hours LightGBM is ahead of the baseline (0.0975 vs 0.1163 kW MAE). On weekend hours LightGBM is ahead of the baseline (0.0774 vs 0.0864 kW MAE).",
+  "library_versions": {
+    "pvlib": "0.16.1",
+    "numpy": "2.2.6",
+    "pandas": "2.3.3",
+    "lightgbm": "4.7.0"
+  },
+  "note": "SIMULATED means the consumption was generated from a household schedule, not read from a meter. A lower error on that series is not a result about the pilot homes. This run did not send a setpoint to any device."
+}

@@ -89,3 +89,20 @@ The CEB figure for end 2025 is lower than the PUCSL figure for three months earl
 | `docs/scope-decision.md` | Point 3 and the "If a battery is added" table cell |
 | `docs/ui-ux-changes.md` | The battery bullet in "the rules changed" |
 | `scheduler/tariffs.yaml` (task R4, Senesh) | Battery rate applies only above 250 kW. Window 17:30-21:30. |
+
+---
+
+## News check, Fri 11 Dec 2026
+
+Found by web search on 11 Dec. All are news reports (secondary). Find the primary document before W6 (21 Dec).
+
+| # | What changed | Source | Status | Effect on our docs |
+|---|---|---|---|---|
+| N1 | **Second island-wide blackout on 17 Oct 2026.** A coal unit tripped at low demand and high solar output; the NSO asked rooftop owners to switch off; 1-hour power cuts in 4 zones for 3 days from 19 Oct. The minister ordered an inquiry; inverter configuration was raised. | Newswire 17 Oct 2026; EconomyNext 20 Oct 2026; TaiyangNews | Confirmed, secondary. Cause not final. | Paper section 1: two blackouts, not one. Strengthens the settings check. |
+| N2 | **Budget 2027 (12 Nov 2026): home battery subsidy.** LKR 25,000 per kW of battery, up to 10 kW (max LKR 250,000), for households newly installing rooftop solar with a battery under Net Plus. LKR 3.5 bn allocated. 10% Ports and Airports Levy removed on solar batteries from 1 Jan 2027. | EconomyNext 12 Nov 2026; Daily Mirror | Confirmed, secondary (budget speech). Scheme rules not yet published. | Paper section 1 bullet "Batteries cannot help yet" changed. Home batteries become a real pilot case. |
+| N3 | **"Net Plus One" proposed to Cabinet (29 Nov 2026).** One two-way meter; solar serves the house first, then a battery, surplus exported. PUCSL expected to set **different day and night export rates**. Not approved yet. | The Sunday Morning, 29 Nov 2026 (NSO chairman) | Proposal only | R4 tariff table and B2 scheduler (Senesh): keep a slot for day/night export rates. Do not present it as in force. |
+| N4 | New rooftop additions slowed from about 50 MW a month earlier in 2026 to about 20 MW in August. About 3,400 customers with grid clearance could not proceed; installers (REDF) protested on 8 Dec. | Daily Mirror (Budget 2027 feature) | Confirmed, secondary | Paper section 1: replace "25-30 MW added every month". |
+| N5 | About 160,000 rooftop solar customers (industry estimate). | Daily Mirror | Industry estimate | Keep the regulator's 129,000 (Sep 2025) as the main number; may add "industry estimates about 160,000". |
+| N6 | The battery rate (LKR 45.53) still applies only above 250 kW. | No change found | Unchanged | No edit. |
+
+Unchanged since 11 Nov: Net Plus is the only scheme for new connections after 11/17 Sep 2026; LKR 23.11 per unit up to 10 kW.

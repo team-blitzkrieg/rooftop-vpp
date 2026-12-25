@@ -1,0 +1,17 @@
+Data: SIMULATED.
+These figures are not measurements from a pilot inverter.
+This command does not control any equipment.
+nMAE is MAE divided by the mean system_kw on the same rows
+
+test overall  baseline  n=1008  MAE 0.0901 kW  RMSE 0.1777 kW  nMAE 0.0150
+test overall  lightgbm  n=1008  MAE 0.0589 kW  RMSE 0.1144 kW  nMAE 0.0098
+test cloudy   baseline  n=144  MAE 0.1360 kW  RMSE 0.1784 kW  nMAE 0.0207
+test cloudy   lightgbm  n=144  MAE 0.1225 kW  RMSE 0.1600 kW  nMAE 0.0186
+test midday   baseline  n=126  MAE 0.2492 kW  RMSE 0.3250 kW  nMAE 0.0415
+test midday   lightgbm  n=126  MAE 0.1417 kW  RMSE 0.1971 kW  nMAE 0.0236
+
+LightGBM test MAE is 0.0589 kW. The baseline is 0.0901 kW. LightGBM is ahead on this run. On cloudy hours LightGBM is ahead of the baseline (0.1225 vs 0.1360 kW MAE). On midday hours LightGBM is ahead of the baseline (0.1417 vs 0.2492 kW MAE).
+Model version: pv-lgbm-20261211T094206Z
+Git sha: 04f0e62651dadbd09dd379fad00c3042ac1bf437
+Experiment: forecasting\results\model_pv\pv-lgbm-20261211T094206Z\experiment.json
+Forecasts: forecasting\results\fc_pv\pv-lgbm-20261211T094206Z

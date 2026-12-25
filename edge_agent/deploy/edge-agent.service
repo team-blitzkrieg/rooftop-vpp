@@ -1,0 +1,22 @@
+[Unit]
+Description=Edge Unit agent (read-only inverter and meter logger)
+After=network-online.target time-sync.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=edge
+Group=dialout
+EnvironmentFile=-/etc/edge-agent.env
+ExecStart=/opt/edge-agent/.venv/bin/python -m edge_agent --config /etc/edge-agent.toml
+WorkingDirectory=/opt/edge-agent
+StateDirectory=edge-agent
+Restart=always
+RestartSec=10
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/edge-agent
+
+[Install]
+WantedBy=multi-user.target

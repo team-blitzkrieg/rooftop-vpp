@@ -2,7 +2,7 @@
 
 Owner: Mithil Rajapakse (decides with Tatiana, Senesh and mentor Dr Umanga Pilapitiya).
 Written: 11 Nov 2026.
-**Status: Option C chosen by Mithil on 11 Nov 2026. Team and mentor confirm by Fri 20 Nov 2026** after the first two interviews.
+**Status: Option C confirmed by the team (reported by Mithil on 11 Dec 2026).**
 
 ## The question
 
@@ -16,7 +16,7 @@ Details and sources are in `ui-ux-changes.md` (top section). Check each point ag
 
 1. Since 11 Sep 2026 new homes can only join **Net Plus**.
 2. Under Net Plus, all solar is exported and paid at a fixed rate. The home pays the normal slab rate for everything it uses. Moving appliances into sunny hours does not change the bill.
-3. A battery changes this: solar-plus-storage is reported at LKR 45.53 per kWh in the prioritized period vs LKR 15.81 at other times.
+3. A home battery does **not** change this today. The solar-plus-battery rate (LKR 45.53) applies only to systems above 250 kW. Homes up to 10 kW get one rate, LKR 23.11, at all hours (PUCSL Annex 2; see `facts-check.md`). PUCSL says tariffs for batteries below 250 kW will be considered in later reviews.
 4. The feed-in rates are reported as valid to 24 Feb 2027, so they may change during the pilot. The change itself is being appealed.
 5. PUCSL says fewer than half of installed capacity has the new protection settings, and the utility has no real-time view of rooftop solar.
 
@@ -26,7 +26,7 @@ Details and sources are in `ui-ux-changes.md` (top section). Check each point ag
 |---|---|---|
 | Existing Net Metering | No. Exports bank 1-for-1. | Catching faults. Settings check. |
 | Existing Net Accounting | Yes, probably. Using solar avoids a buy price far above the export rate. Check the numbers with a bill. | Faults, settings check. |
-| New Net Plus | No. | Catching faults (every lost unit is lost income). Settings check. If a battery is added: dispatch timing. |
+| New Net Plus | No. | Catching faults (every lost unit is lost income). Settings check. |
 | Every home | | Time-of-use tariff shifting, where the home has a TOU meter. |
 | The utility | | Seeing rooftop output, voltage and compliance. |
 
@@ -73,15 +73,15 @@ Choose **C** unless an interview gives a strong reason to switch:
 
 | Item | Value |
 |---|---|
-| Date decided | 11 Nov 2026 (Mithil). Tatiana, Senesh and mentor still to confirm by Fri 20 Nov. |
+| Date decided | Chosen 11 Nov 2026 (Mithil). Team confirmation reported 11 Dec 2026. |
 | Option chosen | C: Monitor + Protect + Advise in homes (read-only). Control on the lab rig only. |
-| Who agreed | Mithil (11 Nov). Pending: Tatiana, Senesh, Dr Umanga Pilapitiya. |
+| Who agreed | Team confirmed (Mithil's word, 11 Dec 2026). |
 | Reason in one sentence | It is safe, needs no approval to control home inverters, and its value (fault and settings detection, utility visibility) holds under every scheme. |
-| What would make us revisit | An interview showing even a read-only box needs approvals we cannot get before February (switch to B), or written utility approval for third-party control (consider A). |
+| What would make us revisit | In the Feb pilot: finding that even a read-only box needs approvals we cannot get (switch to B), or written utility approval for third-party control (consider A). Interviews were cancelled 11 Dec. |
 
 ## Open facts that could change the answer
 
 1. Which scheme is the pilot home on? (Mithil, 14 Nov)
 2. Does the pilot home have a battery? (Mithil, 14 Nov)
 3. Is the Net Plus-only rule still in force when the paper is written? (Mithil, check on 18 Nov and 18 Dec)
-4. Is the "prioritized" period for stored-solar payments the evening peak? (Read the PUCSL document and ask in interviews.)
+4. Answered in `facts-check.md`: the prioritized window is 17:30-21:30 and the battery rate applies only above 250 kW. Not relevant to homes today. **11 Dec update:** Budget 2027 proposes a home battery subsidy and "Net Plus One" (day/night export rates) is before Cabinet (`facts-check.md` N2, N3). Option C still holds; home batteries become an advice case, not a control case.

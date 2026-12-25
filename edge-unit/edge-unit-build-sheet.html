@@ -1,0 +1,459 @@
+<title>Edge Unit Build Sheet</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans+Condensed:wght@500;600&family=IBM+Plex+Sans:wght@400;500;600&display=swap">
+<style>
+/* Layout: one technical-sheet column; drawings get full width in their own scroll frames, tables below each. */
+:root{
+  --paper:#F6F8F9; --card:#FFFFFF; --ink:#16232B; --muted:#5A6B75; --line:#C9D3D9; --soft:#E7EDF0;
+  --accent:#0F6E8C; --warn:#A4441B; --warn-bg:#FBEDE6;
+  --w5v:#C62828; --wgnd:#16232B; --wa:#3B82F6; --wb:#1E3A8A; --wcom:#E07B00; --wsda:#2E7D32; --wscl:#B8860B; --wusb:#6B4FA3; --weth:#7A8A94;
+  --f-head:"IBM Plex Sans Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"IBM Plex Sans",Arial,Helvetica,sans-serif;
+  --f-mono:"IBM Plex Mono",Consolas,"Courier New",monospace;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0F171C; --card:#16222A; --ink:#E3EBEF; --muted:#93A5AF; --line:#34444E; --soft:#1D2B34;
+  --accent:#4FB3D1; --warn:#F08A5D; --warn-bg:#33201A;
+  --w5v:#EF5350; --wgnd:#E3EBEF; --wa:#7FB0FF; --wb:#5C7CE0; --wcom:#FFA23A; --wsda:#66BB6A; --wscl:#E0B43C; --wusb:#A98BE0; --weth:#9AAAB4;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0F171C; --card:#16222A; --ink:#E3EBEF; --muted:#93A5AF; --line:#34444E; --soft:#1D2B34;
+  --accent:#4FB3D1; --warn:#F08A5D; --warn-bg:#33201A;
+  --w5v:#EF5350; --wgnd:#E3EBEF; --wa:#7FB0FF; --wb:#5C7CE0; --wcom:#FFA23A; --wsda:#66BB6A; --wscl:#E0B43C; --wusb:#A98BE0; --weth:#9AAAB4;
+  color-scheme:dark}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:15px;line-height:1.55}
+.wrap{max-width:1040px;margin:0 auto;padding-block:28px 64px;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));display:flex;flex-direction:column;gap:40px}
+header{display:grid;gap:10px;border-bottom:2px solid var(--ink);padding-bottom:18px}
+.eyebrow{font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:var(--accent)}
+h1{font-family:var(--f-head);font-weight:600;font-size:clamp(30px,5vw,44px);line-height:1.05;margin:0;text-wrap:balance}
+h2{font-family:var(--f-head);font-weight:600;font-size:24px;margin:0;text-wrap:balance}
+h3{font-family:var(--f-head);font-weight:600;font-size:18px;margin:0}
+p{margin:0;max-width:68ch}
+.meta{display:flex;flex-wrap:wrap;gap:8px 20px;font-family:var(--f-mono);font-size:12.5px;color:var(--muted)}
+.meta b{color:var(--ink);font-weight:500}
+section{display:flex;flex-direction:column;gap:14px;min-width:0}
+.sec-head{display:flex;align-items:baseline;gap:12px;flex-wrap:wrap}
+.tag{font-family:var(--f-mono);font-size:12px;color:var(--muted);border:1px solid var(--line);padding:1px 7px;border-radius:3px}
+.sheet{background:var(--card);border:1px solid var(--line);border-radius:4px;overflow-x:auto}
+.sheet svg{display:block;min-width:760px;width:100%;height:auto}
+.caption{font-size:13px;color:var(--muted)}
+svg text{font-family:var(--f-body);fill:var(--ink)}
+svg .t-s{font-size:11px;fill:var(--muted)}
+svg .t-m{font-family:var(--f-mono);font-size:11px}
+svg .t-h{font-family:var(--f-head);font-weight:600;font-size:14px}
+svg .bx{fill:var(--card);stroke:var(--ink);stroke-width:1.4}
+svg .bx2{fill:var(--soft);stroke:var(--ink);stroke-width:1.2}
+svg .frame{fill:none;stroke:var(--accent);stroke-width:1.4;stroke-dasharray:6 4}
+svg .opt{fill:var(--card);stroke:var(--muted);stroke-width:1.2;stroke-dasharray:5 4}
+svg .ln{fill:none;stroke:var(--ink);stroke-width:1.6}
+svg .ln-d{fill:none;stroke:var(--muted);stroke-width:1.4;stroke-dasharray:5 4}
+svg .w{fill:none;stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+svg .pin{fill:var(--ink)}
+svg .acc{fill:var(--accent)}
+.table-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:4px;background:var(--card)}
+table{border-collapse:collapse;width:100%;font-size:14px;min-width:640px}
+th,td{text-align:left;padding:8px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-mono);font-weight:500;font-size:11.5px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted);background:var(--soft)}
+tr:last-child td{border-bottom:0}
+td.mono{font-family:var(--f-mono);font-size:13px;white-space:nowrap}
+.sw{display:inline-block;width:22px;height:6px;border-radius:2px;vertical-align:middle;margin-right:6px}
+.sw.dash{background:repeating-linear-gradient(90deg,var(--wa) 0 6px,transparent 6px 9px)!important}
+.grid2{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:4px;padding:16px 18px;display:flex;flex-direction:column;gap:8px;min-width:0}
+ol,ul{margin:0;padding-left:22px;display:flex;flex-direction:column;gap:6px;max-width:72ch}
+code{font-family:var(--f-mono);font-size:13px;background:var(--soft);padding:1px 5px;border-radius:3px}
+.warn{background:var(--warn-bg);border-left:4px solid var(--warn);padding:14px 18px;border-radius:0 4px 4px 0;display:flex;flex-direction:column;gap:8px}
+.warn h3{color:var(--warn)}
+.legend{display:flex;flex-wrap:wrap;gap:6px 18px;font-size:13px;color:var(--muted)}
+.pill{font-family:var(--f-mono);font-size:11px;padding:1px 7px;border-radius:10px;background:var(--soft);color:var(--ink);white-space:nowrap}
+.pill.free{background:color-mix(in srgb,var(--accent) 18%,transparent)}
+</style>
+
+<div class="wrap">
+<header>
+  <div class="eyebrow">AIconomy 2026/27 · rooftop-vpp-clone / edge-unit</div>
+  <h1>Edge Unit build sheet: Tier 1 monitor</h1>
+  <p>What goes in the box, how each wire runs, and what the finished unit looks like on the wall. The unit is read-only: it reads the inverter over RS485 Modbus and sends data out over Ethernet.</p>
+  <div class="meta"><span>Status <b>design draft, not built</b></span><span>Drawn <b>17 Nov 2026</b></span><span>Parts <b>edge-unit-budget.xlsx</b></span><span>Plan <b>docs/edge-unit-plan-for-tatiana.md</b></span></div>
+</header>
+
+<!-- 1. SYSTEM -->
+<section>
+  <div class="sec-head"><h2>System view</h2><span class="tag">DWG 01</span></div>
+  <p>Data flows left to right. Nothing on the home network can open a connection into the unit; it only connects out to the server.</p>
+  <div class="sheet">
+  <svg viewBox="0 0 920 330" role="img" aria-label="System block diagram: inverter and optional meter connect by RS485 to the Edge Unit, which connects by Ethernet to the router and the server">
+    <!-- inverter -->
+    <rect class="bx" x="20" y="80" width="150" height="100" rx="3"/>
+    <text class="t-h" x="34" y="106">Solar inverter</text>
+    <text class="t-s" x="34" y="126">RS485 port</text>
+    <text class="t-m" x="34" y="144">A · B · GND</text>
+    <text class="t-s" x="34" y="164">Modbus RTU, address 1</text>
+    <!-- meter optional -->
+    <rect class="opt" x="20" y="220" width="150" height="74" rx="3"/>
+    <text class="t-h" x="34" y="244">Energy meter</text>
+    <text class="t-s" x="34" y="262">Tier 2 only, address 2</text>
+    <text class="t-s" x="34" y="280">fitted by electrician</text>
+    <!-- edge unit frame -->
+    <rect class="frame" x="220" y="30" width="420" height="270" rx="6"/>
+    <text class="t-m" x="232" y="50" style="fill:var(--accent)">EDGE UNIT · IP54 BOX 196×90×60 mm</text>
+    <rect class="bx2" x="240" y="98" width="62" height="74" rx="2"/>
+    <text class="t-h" x="252" y="122">TB1</text>
+    <text class="t-s" x="248" y="140">terminal</text>
+    <text class="t-s" x="248" y="155">+ 120 Ω</text>
+    <rect class="bx" x="330" y="88" width="120" height="94" rx="3"/>
+    <text class="t-h" x="342" y="112">USB–RS485</text>
+    <text class="t-s" x="342" y="130">isolated adapter</text>
+    <text class="t-s" x="342" y="146">Waveshare, FT232</text>
+    <text class="t-m" x="342" y="166">/dev/ttyUSB0</text>
+    <rect class="bx" x="480" y="70" width="140" height="130" rx="3"/>
+    <text class="t-h" x="494" y="96">Raspberry Pi 4</text>
+    <text class="t-s" x="494" y="114">2 GB, Pi OS Lite</text>
+    <text class="t-s" x="494" y="132">reader + store-and-</text>
+    <text class="t-s" x="494" y="146">forward queue</text>
+    <text class="t-s" x="494" y="164">7-day buffer on card</text>
+    <text class="t-s" x="494" y="182">hardware watchdog</text>
+    <rect class="bx" x="480" y="232" width="110" height="46" rx="3"/>
+    <text class="t-h" x="492" y="252">DS3231 RTC</text>
+    <text class="t-s" x="492" y="268">I²C 0x68, coin cell</text>
+    <!-- router, server, psu -->
+    <rect class="bx" x="690" y="96" width="96" height="70" rx="3"/>
+    <text class="t-h" x="702" y="122">Home router</text>
+    <text class="t-s" x="702" y="142">DHCP, outbound</text>
+    <text class="t-s" x="702" y="156">only</text>
+    <rect class="bx" x="810" y="96" width="96" height="70" rx="3"/>
+    <text class="t-h" x="822" y="122">Server API</text>
+    <text class="t-s" x="822" y="142">HTTPS, per-unit</text>
+    <text class="t-s" x="822" y="156">key</text>
+    <rect class="bx" x="690" y="236" width="140" height="50" rx="3"/>
+    <text class="t-h" x="702" y="256">5 V 5 A USB-C supply</text>
+    <text class="t-s" x="702" y="274">in a normal wall socket</text>
+    <!-- links -->
+    <path class="w" style="stroke:var(--wb)" d="M170 135 H240"/>
+    <text class="t-s" x="176" y="126">CAT6, 1 pair</text>
+    <path class="ln-d" d="M170 257 H205 V150 H240"/>
+    <text class="t-s" x="176" y="250">daisy chain</text>
+    <path class="w" style="stroke:var(--wb)" d="M302 135 H330"/>
+    <path class="w" style="stroke:var(--wusb)" d="M450 135 H480"/>
+    <text class="t-s" x="452" y="126">USB</text>
+    <path class="w" style="stroke:var(--wsda)" d="M535 200 V232"/>
+    <text class="t-s" x="541" y="220">I²C</text>
+    <path class="w" style="stroke:var(--weth)" d="M620 131 H690"/>
+    <text class="t-s" x="626" y="122">Ethernet</text>
+    <path class="w" style="stroke:var(--weth)" d="M786 131 H810"/>
+    <path class="w" style="stroke:var(--w5v)" d="M690 261 H640 M640 261 H605 V200"/>
+    <rect class="acc" x="634" y="254" width="12" height="14"/>
+    <text class="t-s" x="600" y="318">USB-C panel socket</text>
+  </svg>
+  </div>
+  <div class="legend"><span><i class="sw" style="background:var(--wb)"></i>RS485</span><span><i class="sw" style="background:var(--wusb)"></i>USB</span><span><i class="sw" style="background:var(--wsda)"></i>I²C</span><span><i class="sw" style="background:var(--weth)"></i>Ethernet</span><span><i class="sw" style="background:var(--w5v)"></i>5 V power</span><span>Dashed box = Tier 2, optional</span></div>
+</section>
+
+<!-- 2. SCHEMATIC -->
+<section>
+  <div class="sec-head"><h2>Wiring schematic</h2><span class="tag">DWG 02</span></div>
+  <p>Only four signal circuits: power in, I²C to the clock, USB to the adapter, and the RS485 pair to the inverter. There is no mains wiring inside the box.</p>
+  <div class="sheet">
+  <svg viewBox="0 0 920 480" role="img" aria-label="Wiring schematic of the Edge Unit">
+    <!-- J1 GPIO -->
+    <rect class="bx" x="60" y="44" width="150" height="132" rx="2"/>
+    <text class="t-h" x="72" y="34">J1 · Pi 4 GPIO header (pins used)</text>
+    <g class="t-m">
+      <text x="72" y="79">1  3V3</text><text x="72" y="104">3  GPIO2 SDA</text><text x="72" y="129">5  GPIO3 SCL</text><text x="72" y="154">6  GND</text>
+    </g>
+    <g class="pin"><circle cx="210" cy="75" r="3.5"/><circle cx="210" cy="100" r="3.5"/><circle cx="210" cy="125" r="3.5"/><circle cx="210" cy="150" r="3.5"/></g>
+    <!-- U2 DS3231 -->
+    <rect class="bx" x="380" y="44" width="160" height="132" rx="2"/>
+    <text class="t-h" x="392" y="34">U2 · DS3231 RTC module</text>
+    <g class="t-m"><text x="392" y="79">VCC</text><text x="392" y="104">SDA</text><text x="392" y="129">SCL</text><text x="392" y="154">GND</text></g>
+    <text class="t-s" x="452" y="79">32K: n/c</text><text class="t-s" x="452" y="104">SQW: n/c</text>
+    <g class="pin"><circle cx="380" cy="75" r="3.5"/><circle cx="380" cy="100" r="3.5"/><circle cx="380" cy="125" r="3.5"/><circle cx="380" cy="150" r="3.5"/></g>
+    <path class="w" style="stroke:var(--w5v)" d="M210 75 H380"/>
+    <path class="w" style="stroke:var(--wsda)" d="M210 100 H380"/>
+    <path class="w" style="stroke:var(--wscl)" d="M210 125 H380"/>
+    <path class="w" style="stroke:var(--wgnd)" d="M210 150 H380"/>
+    <text class="t-s" x="232" y="68">red, 10 cm F–F jumper</text>
+    <text class="t-s" x="232" y="168">black</text>
+    <!-- power -->
+    <rect class="bx" x="60" y="380" width="150" height="44" rx="2"/>
+    <text class="t-h" x="72" y="400">P1 · USB-C panel socket</text>
+    <text class="t-s" x="72" y="416">on bottom wall, IP67</text>
+    <rect class="bx" x="60" y="300" width="150" height="44" rx="2"/>
+    <text class="t-h" x="72" y="320">J3 · Pi USB-C power in</text>
+    <text class="t-s" x="72" y="336">5 V, up to 3 A</text>
+    <path class="w" style="stroke:var(--w5v)" d="M135 380 V344"/>
+    <text class="t-s" x="142" y="366">short C–C lead</text>
+    <path class="ln" d="M135 424 V452"/><text class="t-s" x="142" y="448">from 5 V 5 A supply (outside)</text>
+    <!-- J2 USB -->
+    <rect class="bx" x="60" y="222" width="150" height="50" rx="2"/>
+    <text class="t-h" x="72" y="244">J2 · Pi USB 2.0 port</text>
+    <text class="t-s" x="72" y="262">black port, not blue</text>
+    <circle class="pin" cx="210" cy="247" r="3.5"/>
+    <!-- U3 adapter -->
+    <rect class="bx" x="300" y="214" width="190" height="168" rx="2"/>
+    <text class="t-h" x="312" y="236">U3 · Isolated USB–RS485</text>
+    <text class="t-s" x="312" y="254">Waveshare industrial, FT232</text>
+    <text class="t-s" x="312" y="270">2.5 kV isolation, TVS inside</text>
+    <text class="t-s" x="312" y="350">Built-in 120 Ω: use it OR R1,</text>
+    <text class="t-s" x="312" y="366">never both</text>
+    <g class="t-m"><text x="430" y="294">A+</text><text x="430" y="319">B−</text><text x="430" y="344">GND</text></g>
+    <g class="pin"><circle cx="490" cy="290" r="3.5"/><circle cx="490" cy="315" r="3.5"/><circle cx="490" cy="340" r="3.5"/></g>
+    <path class="w" style="stroke:var(--wusb)" d="M210 247 H300"/>
+    <text class="t-s" x="222" y="240">USB lead</text>
+    <!-- TB1 -->
+    <rect class="bx2" x="570" y="270" width="64" height="112" rx="2"/>
+    <text class="t-h" x="570" y="262">TB1</text>
+    <g class="t-m"><text x="580" y="294">1 A</text><text x="580" y="319">2 B</text><text x="580" y="344">3 COM</text><text x="580" y="369">4 spare</text></g>
+    <path class="w" style="stroke:var(--wa)" d="M490 290 H570"/>
+    <path class="w" style="stroke:var(--wb)" d="M490 315 H570"/>
+    <path class="w" style="stroke:var(--wcom)" d="M490 340 H570"/>
+    <!-- R1 -->
+    <path class="w" style="stroke:var(--wa)" d="M634 290 H800"/>
+    <path class="w" style="stroke:var(--wb)" d="M634 315 H800"/>
+    <path class="w" style="stroke:var(--wcom)" d="M634 340 H800"/>
+    <path class="ln" d="M662 290 V295 M662 310 V315"/>
+    <rect x="656" y="295" width="12" height="15" style="fill:var(--card);stroke:var(--ink);stroke-width:1.4"/>
+    <text class="t-m" x="672" y="306">R1 120 Ω</text>
+    <text class="t-s" x="690" y="282">CAT6 white-blue = A</text>
+    <text class="t-s" x="690" y="330">blue = B</text>
+    <text class="t-s" x="690" y="356">orange pair = COM</text>
+    <!-- inverter -->
+    <rect class="bx" x="800" y="250" width="104" height="132" rx="2"/>
+    <text class="t-h" x="812" y="244">Inverter</text>
+    <g class="t-m"><text x="820" y="294">A / D+</text><text x="820" y="319">B / D−</text><text x="820" y="344">GND</text></g>
+    <text class="t-s" x="812" y="370">pins per manual</text>
+    <g class="pin"><circle cx="800" cy="290" r="3.5"/><circle cx="800" cy="315" r="3.5"/><circle cx="800" cy="340" r="3.5"/></g>
+    <!-- meter tier2 -->
+    <rect class="opt" x="760" y="408" width="144" height="56" rx="2"/>
+    <text class="t-h" x="772" y="430">Meter (Tier 2)</text>
+    <text class="t-s" x="772" y="448">same A, B, COM</text>
+    <path class="ln-d" d="M745 290 V420 H760 M735 315 V440 H760"/>
+    <circle class="pin" cx="745" cy="290" r="3"/><circle class="pin" cx="735" cy="315" r="3"/>
+  </svg>
+  </div>
+  <p class="caption">Wire colours in the drawing follow the cable you will actually use: jumper colours inside the box, CAT6 pair colours on the field cable. A and B naming is not standard across brands. If the first read gives no reply, swap A and B at TB1; it does no harm.</p>
+</section>
+
+<!-- 3. CONNECTION TABLE -->
+<section>
+  <div class="sec-head"><h2>Connection list</h2><span class="tag">WIRE SCHEDULE</span></div>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Wire</th><th>From</th><th>To</th><th>Cable</th><th>Note</th></tr></thead>
+    <tbody>
+      <tr><td><i class="sw" style="background:var(--w5v)"></i>W1</td><td class="mono">J1 pin 1 (3V3)</td><td class="mono">U2 VCC</td><td>F–F jumper, red</td><td>Use 3.3 V, not 5 V. Keeps I²C at Pi logic level.</td></tr>
+      <tr><td><i class="sw" style="background:var(--wsda)"></i>W2</td><td class="mono">J1 pin 3 (GPIO2)</td><td class="mono">U2 SDA</td><td>F–F jumper, green</td><td></td></tr>
+      <tr><td><i class="sw" style="background:var(--wscl)"></i>W3</td><td class="mono">J1 pin 5 (GPIO3)</td><td class="mono">U2 SCL</td><td>F–F jumper, yellow</td><td></td></tr>
+      <tr><td><i class="sw" style="background:var(--wgnd)"></i>W4</td><td class="mono">J1 pin 6 (GND)</td><td class="mono">U2 GND</td><td>F–F jumper, black</td><td></td></tr>
+      <tr><td><i class="sw" style="background:var(--wusb)"></i>W5</td><td class="mono">J2 USB 2.0</td><td class="mono">U3 USB</td><td>Short USB lead (check connector when ordering)</td><td>Black USB 2.0 port keeps the USB 3 noise away.</td></tr>
+      <tr><td><i class="sw dash"></i>W6</td><td class="mono">U3 A+</td><td class="mono">TB1-1</td><td>Solid wire 0.5 mm², ferrule</td><td>R1 across TB1-1 and TB1-2 if U3 jumper is off.</td></tr>
+      <tr><td><i class="sw" style="background:var(--wb)"></i>W7</td><td class="mono">U3 B−</td><td class="mono">TB1-2</td><td>Solid wire 0.5 mm², ferrule</td><td></td></tr>
+      <tr><td><i class="sw" style="background:var(--wcom)"></i>W8</td><td class="mono">U3 GND (isolated)</td><td class="mono">TB1-3</td><td>Solid wire 0.5 mm², ferrule</td><td>Isolated ground. Never join it to the Pi ground.</td></tr>
+      <tr><td><i class="sw" style="background:var(--weth)"></i>F1</td><td class="mono">TB1-1/2/3</td><td class="mono">Inverter A/B/GND</td><td>CAT6, up to about 10 m: white-blue, blue, orange pair twisted</td><td>Through gland G2. Brown and green pairs spare, fold back and tape.</td></tr>
+      <tr><td><i class="sw" style="background:var(--weth)"></i>F2</td><td class="mono">Pi Ethernet</td><td class="mono">Router LAN port</td><td>CAT6, RJ45 crimped after gland G1</td><td>Wi-Fi is the backup if no router is in reach.</td></tr>
+      <tr><td><i class="sw" style="background:var(--w5v)"></i>F3</td><td class="mono">5 V 5 A supply</td><td class="mono">P1 → J3</td><td>Supply's own USB-C lead</td><td>The supply sits in a normal socket outside the box.</td></tr>
+    </tbody>
+  </table>
+  </div>
+</section>
+
+<!-- 4. ENCLOSURE LAYOUT -->
+<section>
+  <div class="sec-head"><h2>Inside the box</h2><span class="tag">DWG 03 · TOP VIEW, LID OFF, 1 mm = 3.5 px</span></div>
+  <p>Drawn to the box's inside size. The Pi sits on M2.5 standoffs at the left. The adapter, clock and terminal block share the right half. All cables enter through the bottom wall, so water drips off them instead of running in.</p>
+  <div class="sheet">
+  <svg viewBox="0 0 780 430" role="img" aria-label="Top view of the enclosure layout to scale">
+    <!-- dims -->
+    <path class="ln" d="M37 22 H723 M37 16 V28 M723 16 V28"/>
+    <text class="t-m" x="352" y="14">196 mm</text>
+    <path class="ln" d="M742 40 V355 M736 40 H748 M736 355 H748"/>
+    <text class="t-m" x="750" y="202">90 mm</text>
+    <!-- box -->
+    <rect x="37" y="40" width="686" height="315" rx="10" style="fill:var(--soft);stroke:var(--ink);stroke-width:2"/>
+    <rect x="47" y="50" width="666" height="295" rx="6" style="fill:var(--card);stroke:var(--line);stroke-width:1"/>
+    <!-- Pi -->
+    <rect x="72" y="99.5" width="297.5" height="196" rx="8" style="fill:color-mix(in srgb,var(--wsda) 16%,var(--card));stroke:var(--ink);stroke-width:1.4"/>
+    <g class="pin"><circle cx="84" cy="111" r="4"/><circle cx="357" cy="111" r="4"/><circle cx="84" cy="284" r="4"/><circle cx="276" cy="284" r="4"/></g>
+    <rect x="98" y="103" width="178" height="17" style="fill:var(--ink)"/>
+    <text class="t-m" x="100" y="136">GPIO · pin 1 at this end ◂</text>
+    <rect x="160" y="160" width="70" height="70" rx="3" class="bx2"/>
+    <text class="t-s" x="170" y="198">SoC + sink</text>
+    <rect x="315" y="125" width="62" height="50" class="bx2"/><text class="t-s" x="320" y="154">USB 2.0</text>
+    <rect x="315" y="180" width="62" height="45" class="bx2"/><text class="t-s" x="320" y="207">USB 3.0</text>
+    <rect x="320" y="232" width="62" height="55" class="bx2"/><text class="t-s" x="326" y="264">Ethernet</text>
+    <rect x="96" y="285" width="28" height="14" class="bx2"/>
+    <text class="t-h" x="110" y="252" style="font-size:16px">Raspberry Pi 4</text>
+    <text class="t-s" x="110" y="270">85 × 56 mm</text>
+    <!-- adapter -->
+    <rect x="429" y="68" width="262.5" height="157.5" rx="5" class="bx"/>
+    <text class="t-h" x="445" y="100">U3 · USB–RS485 isolated</text>
+    <text class="t-s" x="445" y="118">size shown is approx. 75 × 45 mm, check on arrival</text>
+    <rect x="600" y="205" width="80" height="18" style="fill:var(--accent)"/>
+    <text class="t-m" x="604" y="218" style="fill:var(--card)">A B GND</text>
+    <!-- DS3231 -->
+    <rect x="429" y="250" width="133" height="77" rx="3" style="fill:color-mix(in srgb,var(--wb) 14%,var(--card));stroke:var(--ink);stroke-width:1.4"/>
+    <text class="t-h" x="440" y="276">U2 · DS3231</text>
+    <circle cx="520" cy="300" r="17" style="fill:var(--line);stroke:var(--ink)"/>
+    <text class="t-s" x="440" y="318">coin cell</text>
+    <!-- TB1 -->
+    <rect x="590" y="257" width="112" height="49" class="bx2"/>
+    <g class="pin"><circle cx="604" cy="281" r="5"/><circle cx="632" cy="281" r="5"/><circle cx="660" cy="281" r="5"/><circle cx="688" cy="281" r="5"/></g>
+    <text class="t-h" x="596" y="250">TB1</text>
+    <text class="t-m" x="598" y="301">A  B  COM -</text>
+    <!-- wires -->
+    <path class="w" style="stroke:var(--wusb)" d="M377 150 H400 V140 H429"/>
+    <path class="w" style="stroke:var(--w5v);stroke-width:2" d="M100 111 V66 H412 V265 H429"/>
+    <path class="w" style="stroke:var(--wsda);stroke-width:2" d="M108 111 V72 H406 V280 H429"/>
+    <path class="w" style="stroke:var(--wscl);stroke-width:2" d="M116 111 V78 H400 V295 H429"/>
+    <path class="w" style="stroke:var(--wgnd);stroke-width:2" d="M124 111 V84 H394 V310 H429"/>
+    <path class="w" style="stroke:var(--wa)" d="M610 223 V236 H604 V276"/>
+    <path class="w" style="stroke:var(--wb)" d="M638 223 V240 H632 V276"/>
+    <path class="w" style="stroke:var(--wcom)" d="M666 223 V244 H660 V276"/>
+    <path class="w" style="stroke:var(--weth)" d="M352 355 V330 H351 V287"/>
+    <path class="w" style="stroke:var(--weth)" d="M646 355 V306"/>
+    <path class="w" style="stroke:var(--w5v)" d="M110 345 V299"/>
+    <!-- wall entries -->
+    <rect x="96" y="345" width="29" height="20" style="fill:var(--accent)"/>
+    <circle cx="352" cy="355" r="22" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <circle cx="352" cy="355" r="9" style="fill:var(--soft);stroke:var(--ink)"/>
+    <circle cx="646" cy="355" r="22" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <circle cx="646" cy="355" r="9" style="fill:var(--soft);stroke:var(--ink)"/>
+    <text class="t-m" x="72" y="398">P1 USB-C socket</text>
+    <text class="t-m" x="300" y="398">G1 PG9 · Ethernet</text>
+    <text class="t-m" x="594" y="398">G2 PG9 · RS485</text>
+    <text class="t-s" x="37" y="420">Bottom wall when mounted. Holes: P1 per socket datasheet, G1 and G2 Ø15.2 mm for PG9.</text>
+  </svg>
+  </div>
+</section>
+
+<!-- 5. FINAL LOOK -->
+<section>
+  <div class="sec-head"><h2>Finished unit on the wall</h2><span class="tag">DWG 04 · FRONT, LID ON</span></div>
+  <p>Mount it indoors or under cover near the inverter, at eye height, glands facing down, out of direct sun. Each cable gets a drip loop before it enters.</p>
+  <div class="sheet">
+  <svg viewBox="0 0 900 500" role="img" aria-label="Drawing of the finished Edge Unit on a wall with three cables leaving the bottom">
+    <rect x="0" y="0" width="900" height="500" style="fill:var(--soft)"/>
+    <!-- box oblique -->
+    <polygon points="120,90 159,51 669,51 630,90" style="fill:var(--line);stroke:var(--ink);stroke-width:1.4"/>
+    <polygon points="630,90 669,51 669,285 630,324" style="fill:color-mix(in srgb,var(--line) 70%,var(--ink));stroke:var(--ink);stroke-width:1.4"/>
+    <rect x="120" y="90" width="510" height="234" rx="6" style="fill:var(--card);stroke:var(--ink);stroke-width:2"/>
+    <rect x="132" y="102" width="486" height="210" rx="4" style="fill:none;stroke:var(--line);stroke-width:1.2"/>
+    <!-- lugs -->
+    <rect x="96" y="110" width="24" height="30" rx="4" class="bx2"/><circle cx="106" cy="125" r="4" style="fill:var(--paper);stroke:var(--ink)"/>
+    <rect x="96" y="274" width="24" height="30" rx="4" class="bx2"/><circle cx="106" cy="289" r="4" style="fill:var(--paper);stroke:var(--ink)"/>
+    <rect x="630" y="110" width="24" height="30" rx="4" class="bx2"/><circle cx="644" cy="125" r="4" style="fill:var(--paper);stroke:var(--ink)"/>
+    <rect x="630" y="274" width="24" height="30" rx="4" class="bx2"/><circle cx="644" cy="289" r="4" style="fill:var(--paper);stroke:var(--ink)"/>
+    <!-- lid screws -->
+    <g style="fill:var(--line);stroke:var(--ink)"><circle cx="142" cy="112" r="5"/><circle cx="608" cy="112" r="5"/><circle cx="142" cy="302" r="5"/><circle cx="608" cy="302" r="5"/></g>
+    <!-- label -->
+    <rect x="170" y="124" width="250" height="140" rx="4" style="fill:var(--paper);stroke:var(--ink);stroke-width:1.2"/>
+    <g id="qr" style="fill:var(--ink)"></g>
+    <text class="t-h" x="290" y="150">EDGE UNIT</text>
+    <text class="t-m" x="290" y="170">EU-0001</text>
+    <text class="t-s" x="290" y="192">Read-only monitor</text>
+    <text class="t-s" x="290" y="208">Scan to register</text>
+    <text class="t-s" x="290" y="224">FW v0.1 · Tier 1</text>
+    <text class="t-s" x="182" y="252">Low-voltage data only. No mains inside.</text>
+    <text class="t-h" x="452" y="150" style="fill:var(--muted)">AIconomy</text>
+    <text class="t-s" x="452" y="168">Rooftop solar monitor</text>
+    <!-- glands -->
+    <rect x="160" y="324" width="30" height="12" style="fill:var(--accent)"/>
+    <polygon points="340,324 368,324 364,340 344,340" style="fill:var(--ink)"/>
+    <polygon points="558,324 586,324 582,340 562,340" style="fill:var(--ink)"/>
+    <!-- cables with drip loops -->
+    <path class="w" style="stroke:var(--w5v);stroke-width:4" d="M175 336 V380 C175 420 215 420 215 395 C215 375 240 380 240 420 V480"/>
+    <path class="w" style="stroke:var(--weth);stroke-width:5" d="M354 340 V385 C354 425 394 425 394 400 C394 380 420 385 420 430 V480"/>
+    <path class="w" style="stroke:var(--weth);stroke-width:5" d="M572 340 V385 C572 425 612 425 612 400 C612 378 700 420 782 420"/>
+    <!-- destinations -->
+    <rect x="248" y="452" width="120" height="34" rx="4" class="bx"/><text class="t-s" x="258" y="474">to 5 V supply / socket</text>
+    <rect x="428" y="452" width="110" height="34" rx="4" class="bx"/><text class="t-s" x="440" y="474">to home router</text>
+    <rect x="760" y="300" width="120" height="170" rx="6" class="bx"/>
+    <text class="t-h" x="776" y="330">Inverter</text>
+    <rect x="780" y="346" width="80" height="40" rx="2" class="bx2"/>
+    <text class="t-s" x="786" y="370">display</text>
+    <circle cx="790" cy="420" r="8" class="bx2"/><text class="t-s" x="804" y="424">RS485 port</text>
+    <!-- callouts -->
+    <path class="ln-d" d="M700 70 H760"/><text class="t-s" x="766" y="74">ABS, IP54+, 60 mm deep</text>
+    <path class="ln-d" d="M610 160 H720 V190"/><text class="t-s" x="690" y="206">4 lid screws</text>
+    <path class="ln-d" d="M600 335 H700"/><text class="t-s" x="618" y="352">PG9 glands, drip loops</text>
+  </svg>
+  </div>
+  <p class="caption">The QR pattern on the label is a placeholder. The real code encodes the unit ID for the technician app's commissioning step (plan rule 12).</p>
+</section>
+
+<!-- 6. ASSEMBLY -->
+<section>
+  <div class="sec-head"><h2>Assembly order</h2><span class="tag">ABOUT 90 MIN PER UNIT, FIRST ONE LONGER</span></div>
+  <div class="grid2">
+    <div class="card">
+      <h3>Build on the bench</h3>
+      <ol>
+        <li>Mark and drill the bottom wall: two Ø15.2 mm holes for G1, G2 and the P1 socket cut-out. Deburr.</li>
+        <li>Fit P1, G1 and G2. Screw the four M2.5 standoffs to the box floor.</li>
+        <li>Stick the heatsinks on the Pi and mount it. Mount U3 and U2 with double-sided foam tape or standoffs.</li>
+        <li>Fit TB1. Run W6 to W8 with ferrules. Fit R1 only if U3's termination jumper is off.</li>
+        <li>Plug W1 to W4 (jumpers), W5 (USB) and the short USB-C lead from P1 to J3.</li>
+        <li>Tie cables down. Close nothing yet.</li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>First power-on</h3>
+      <ol>
+        <li>Flash Pi OS Lite 64-bit with Raspberry Pi Imager. Set hostname to the unit ID and enable SSH with a key.</li>
+        <li>Add <code>dtoverlay=i2c-rtc,ds3231</code> and <code>dtparam=watchdog=on</code> to <code>/boot/firmware/config.txt</code>.</li>
+        <li>Boot. Check <code>i2cdetect -y 1</code> shows <code>UU</code> at 0x68, and <code>ls /dev/ttyUSB*</code> lists the adapter.</li>
+        <li>Run the inverter simulator on a laptop with the second adapter. Read one register with <code>mbpoll</code>.</li>
+        <li>Pass the bench tests (store-and-forward, power cut, rollback). Then close the lid and fit the label.</li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<!-- 7. CHECKS -->
+<section class="warn">
+  <h3>Check before it goes near a real inverter</h3>
+  <ul>
+    <li><b>Inverter pins.</b> Find the RS485 pins in the inverter manual. Some brands use an RJ45 socket with their own pin order. Never connect to the DC or AC terminals.</li>
+    <li><b>Clock battery.</b> Many DS3231 boards (the ZS-042 type) try to charge the coin cell. With a non-rechargeable CR2032, remove the charging diode or resistor first.</li>
+    <li><b>Heat.</b> A sealed box near an inverter can pass 50 °C. Log the Pi's temperature from day one and move the box to shade if it throttles.</li>
+    <li><b>Termination.</b> One 120 Ω at each end of the RS485 run: R1 or U3's jumper at this end, the inverter's own switch at the far end.</li>
+    <li><b>Read-only.</b> The pilot image refuses all Modbus writes (plan rule 3). Test that before the first home visit.</li>
+  </ul>
+</section>
+
+<!-- 8. SOFTWARE -->
+<section>
+  <div class="sec-head"><h2>Software to make the real drawings</h2><span class="tag">FOR TATIANA AND MITHIL</span></div>
+  <p>The drawings on this page are a design reference. For the build pack and the concept paper, make proper versions with these tools.</p>
+  <div class="table-wrap">
+  <table>
+    <thead><tr><th>Drawing</th><th>Tool</th><th>Cost</th><th>Why this one</th></tr></thead>
+    <tbody>
+      <tr><td>Circuit schematic</td><td><b>KiCad 9</b></td><td><span class="pill free">free</span></td><td>Proper schematic with part numbers and a netlist. The same project becomes the custom ESP32-S3 board at the 500-home stage. Has Raspberry Pi header and terminal block symbols built in.</td></tr>
+      <tr><td>Wiring picture for technicians</td><td><b>Fritzing</b></td><td><span class="pill">about €8 once</span></td><td>Breadboard-style pictures with real-looking parts, including the Pi 4. Easiest for someone who does not read schematics.</td></tr>
+      <tr><td>Block diagram, install sheet</td><td><b>draw.io</b> (diagrams.net)</td><td><span class="pill free">free</span></td><td>Fast, editable, exports SVG and PDF for the paper. Works in the browser or as a desktop app.</td></tr>
+      <tr><td>Enclosure 3D layout and render</td><td><b>Fusion</b> or <b>FreeCAD</b></td><td><span class="pill free">free</span> education / free</td><td>Import Raspberry Pi's official Pi 4 STEP model to check the fit and drill positions before cutting. Fusion's renderer gives the "final look" picture for the pitch deck.</td></tr>
+      <tr><td>Main board drawing (Tier 2 meter)</td><td><b>AutoCAD</b> or KiCad</td><td>licence / free</td><td>Only for the electrician's single-line drawing of the meter in the distribution board.</td></tr>
+      <tr><td>Label and QR artwork</td><td><b>Inkscape</b> + Python <code>qrcode</code></td><td><span class="pill free">free</span></td><td>Prints the unit ID label at the right size for the lid.</td></tr>
+    </tbody>
+  </table>
+  </div>
+  <div class="card">
+    <h3>Software that runs on the unit</h3>
+    <p>Raspberry Pi OS Lite 64-bit, flashed with Raspberry Pi Imager. Python 3 with <code>pymodbus</code> and <code>pyserial</code> for the reader. <code>i2c-tools</code> and <code>hwclock</code> for the clock. systemd for the service and the hardware watchdog. <code>mbpoll</code> or QModMaster on a laptop for test reads.</p>
+  </div>
+</section>
+</div>
+
+<script>
+// Placeholder QR-style pattern for the label (deterministic, not a real code).
+(function(){
+  var g=document.getElementById('qr'); if(!g) return;
+  var x0=184,y0=138,c=6.5,n=14,s=7;
+  function sq(x,y,w){var r=document.createElementNS('http://www.w3.org/2000/svg','rect');r.setAttribute('x',x);r.setAttribute('y',y);r.setAttribute('width',w);r.setAttribute('height',w);g.appendChild(r);}
+  function finder(i,j){sq(x0+i*c,y0+j*c,c*3);}
+  for(var i=0;i<n;i++)for(var j=0;j<n;j++){s=(s*1103515245+12345)%2147483648;var f=(i<4&&j<4)||(i>n-5&&j<4)||(i<4&&j>n-5);if(!f&&s%3===0)sq(x0+i*c,y0+j*c,c);}
+  finder(0,0);finder(n-3,0);finder(0,n-3);
+})();
+</script>

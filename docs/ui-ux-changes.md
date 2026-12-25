@@ -23,7 +23,7 @@ New facts found on 11 Nov 2026 (check them against the primary sources, see `sco
 
 - Since 11 Sep 2026, new rooftop solar connections can only use **Net Plus**. Net Metering and Net Accounting are closed to new customers. Existing agreements keep their terms until they expire. The change is being appealed, so rules may move again.
 - Under Net Plus, all solar is exported and paid at a fixed rate (LKR 23.11 per kWh for systems up to 10 kW). Every unit the home uses is paid for at the normal slab rate. **Running appliances when the sun shines does not change the bill.**
-- Solar with a battery gets LKR 45.53 per kWh in the "prioritized" period for 15 years, and LKR 15.81 in other periods.
+- Homes up to 10 kW get one rate, LKR 23.11, at all hours. The higher solar-plus-battery rate (LKR 45.53) applies only to systems above 250 kW, so a home battery earns nothing extra today (`facts-check.md`).
 - The feed-in rates were reported as valid to 24 Feb 2027. They can change during the pilot.
 
 What this does to the screens: the savings screen (H16) and the daily plan (H11) assume that using solar at home saves money. That is only true for some existing customers. The app must change its message by scheme.

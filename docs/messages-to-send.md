@@ -18,12 +18,12 @@ Rules for every message:
 | 2 | Team scope and tasks | Tatiana, Senesh | Wed 11 Nov | D1, R6, D6 | | |
 | 3 | Mentor update and request | Dr Umanga Pilapitiya | Thu 12 Nov | D1, R1 | | |
 | 4 | Challenge rules question | AIconomy organisers | Thu 12 Nov | D4 | | |
-| 5 | Utility interview request | CEB or LECO contact | Fri 13 Nov | D3, R1 | | |
-| 6 | Installer interview request | 2-3 installers | Fri 13 Nov | D3, R1 | | |
-| 7 | Inverter counts request | CEB, LECO, SLSEA | Mon 16 Nov | R2 | | |
-| 8 | Thank-you after an interview | Each interviewee | Same day as interview | R1 | | |
+| 5 | Utility interview request | CEB or LECO contact | Fri 13 Nov | D3, R1 | Cancelled 11 Dec (no interviews) | |
+| 6 | Installer interview request | 2-3 installers | Fri 13 Nov | D3, R1 | Cancelled 11 Dec (no interviews) | |
+| 7 | Inverter counts request | CEB, LECO, SLSEA | Mon 16 Nov | R2 | Cancelled 11 Dec (no interviews) | |
+| 8 | Thank-you after an interview | Each interviewee | Same day as interview | R1 | Cancelled 11 Dec (no interviews) | |
 | 9 | Reminder (only if no reply) | Anyone who has not answered | 3 working days after first message | | | |
-| 10 | Draft paper for comment | Interviewees who agreed | Tue 22 Dec | W7 | | |
+| 10 | Draft paper for comment | Interviewees who agreed | Tue 22 Dec | W7 | Cancelled 11 Dec (no interviews) | |
 
 ---
 

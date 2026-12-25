@@ -24,7 +24,12 @@ Start here: **`project-pipeline.md`**. It lists what to do, when, who does it, a
 | `facts-check.md` | Scheme rule, feed-in rates and the national solar number, checked against primary sources |
 | `paper-outline.md` | Concept paper outline: sections, owners, page budget, which result goes where |
 | `parked-for-later.md` | The prediction model notes and other later tasks |
+| `submission-timeline.md` | Day-by-day plan from 11 Dec to submission on Tue 29 Dec |
 
 Still to come:
 - The concept paper, due 31 December.
-- Short notes from the utility and installer interviews, in `docs/interviews/`, when we have them.
+- Interviews were cancelled on 11 Dec 2026. Kept for the Feb 2027 pilot.
+
+## Keeping status in sync
+
+`status.json` is the source of truth for task status. Change it with `python docs/sync_status.py --set ID STATUS "note"`. The script updates `project-pipeline.md` and `pipeline-chart.html`. Run `--check` to find drift. The rules for the other files are in `E:\AIconomy\CLAUDE.md`.

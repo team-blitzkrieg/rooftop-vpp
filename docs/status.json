@@ -1,0 +1,237 @@
+{
+ "as_of": "2026-12-11",
+ "tasks": {
+  "D1": {
+   "status": "DONE",
+   "note": " 11 Dec: Option C (read-only in homes, control on the lab rig) confirmed by the team. Record in `scope-decision.md`.",
+   "red": false
+  },
+  "D2": {
+   "status": "OVERDUE",
+   "note": ". Since 14 Nov. No answer recorded in the repo. The Feb pilot still needs it. Fill in the sheet below.",
+   "red": true
+  },
+  "D3": {
+   "status": "CANCELLED",
+   "note": " 11 Dec by Mithil. No government or utility interviews. The paper uses published sources only.",
+   "red": false
+  },
+  "D4": {
+   "status": "DONE",
+   "note": " 11 Nov: `challenge-rules.md`. Format, weighting and how to submit are not published yet. Send message 4.",
+   "red": false
+  },
+  "D5": {
+   "status": "DONE",
+   "note": " 11 Nov: `facts-check.md`. Two statements are wrong (home battery rate, evening window). Re-check 18 Nov and 18 Dec.",
+   "red": false
+  },
+  "D6": {
+   "status": "DOING",
+   "note": ". The household screens are now built as a real Next.js app (`web/`, 14-17 Nov). Scheme-aware savings and plan (P0 items 2 and 3) are not done: the savings page only shows a scheme label.",
+   "red": false
+  },
+  "R1": {
+   "status": "CANCELLED",
+   "note": " 11 Dec by Mithil. Utility interviews cancelled; no time left for installers. Paper states this as a limit and puts interviews in the Feb pilot plan.",
+   "red": false
+  },
+  "R2": {
+   "status": "CANCELLED",
+   "note": " 11 Dec by Mithil. No request to CEB, LECO or SLSEA. Inverter mix comes from published sources.",
+   "red": false
+  },
+  "R3": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "R4": {
+   "status": "NOT STARTED",
+   "note": ". No `tariffs.yaml` in the repo (`scheduler/` has only a README). Now due Sun 13 Dec (`submission-timeline.md`). Use the corrected battery rule: above 250 kW only, window 17:30-21:30 (`facts-check.md`). Mithil verifies against `facts-check.md` the same day.",
+   "red": true
+  },
+  "R5": {
+   "status": "DONE",
+   "note": " 11 Nov: `fault-detect/ceb_inverter_settings.json`. Check each number against the CEB PDF.",
+   "red": false
+  },
+  "R6": {
+   "status": "TODO",
+   "note": " Moved to Mithil 11 Dec (Tatiana unavailable). Diagrams and budget exist in `edge-unit/`. Only the design text is needed for the paper.",
+   "red": false
+  },
+  "R7": {
+   "status": "DONE",
+   "note": " 11 Nov: 2,542 MW is the National System Operator figure for Sep 2026 (Newswire, 26 Sep 2026). See `facts-check.md`.",
+   "red": false
+  },
+  "S1": {
+   "status": "DONE",
+   "note": " 11 Dec: 56 tests pass. Pinned pandas <3 (pandapower does not support pandas 3) in `requirements.txt`.",
+   "red": false
+  },
+  "S2": {
+   "status": "DOING",
+   "note": ". Written in `forecasting/README.md` (chronological split, MAE, RMSE, nMAE). Needs Mithil to read and agree.",
+   "red": false
+  },
+  "S3": {
+   "status": "DONE",
+   "note": " 11 Dec: `forecasting/results/README.md`. Baseline PV MAE 0.0901 kW, demand 0.0888 kW (SIMULATED).",
+   "red": false
+  },
+  "S4": {
+   "status": "DONE",
+   "note": " 11 Nov (first version): `grid-sim/demand_profile_simulated.csv`. Senesh to review.",
+   "red": false
+  },
+  "S5": {
+   "status": "DONE",
+   "note": " 11 Dec: LightGBM beats the baseline on simulated data (PV MAE 0.0589 vs 0.0901 kW; demand 0.0744 vs 0.0888 kW). Not a real-roof score.",
+   "red": false
+  },
+  "S6": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "B1": {
+   "status": "DONE",
+   "note": " 11 Nov: `grid-sim/run.py`, `grid-sim/results/`. Feeder values are assumptions until the utility interview.",
+   "red": false
+  },
+  "B2": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "B3": {
+   "status": "DOING",
+   "note": ". First result 11 Nov with a stand-in export limit (`grid-sim/README.md`: limit removes all over-voltage and overload hours in test months). Re-run with Senesh's scheduler (B2) due Tue 15 Dec. If B2 slips, keep the stand-in result (cut list item 3).",
+   "red": false
+  },
+  "B4": {
+   "status": "DONE",
+   "note": " 11 Nov: `fault-detect/`. Simulated data only. Re-tune on pilot data.",
+   "red": false
+  },
+  "B5": {
+   "status": "DONE",
+   "note": "Edge Unit agent written 11 Dec (edge_agent/, 11 tests pass, simulated inverter + SDM120). Real read still Feb pilot.",
+   "red": false
+  },
+  "B6": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "B7": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "B8": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "B9": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "W1": {
+   "status": "DONE",
+   "note": " 11 Dec: `paper-outline.md`. Owners updated (Tatiana's sections to Mithil).",
+   "red": false
+  },
+  "W2": {
+   "status": "DOING",
+   "note": " 11 Dec: sections 1, 2, 6, 7, 8 drafted in `Concept-Paper.md`. Mithil to review.",
+   "red": false
+  },
+  "W3": {
+   "status": "DOING",
+   "note": " 11 Dec: section 5 drafted (simulation, forecast scores, fault test). Sections 3-4 wait for Senesh.",
+   "red": false
+  },
+  "W4": {
+   "status": "DOING",
+   "note": " 11 Dec: Edge Unit text and tier table drafted in section 2. Figure 1 from `edge-unit/diagrams/`.",
+   "red": false
+  },
+  "W5": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "W6": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "W7": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "W8": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "W9": {
+   "status": "TODO",
+   "note": "",
+   "red": false
+  },
+  "W10": {
+   "status": "TODO",
+   "note": " Submit Tue 29 Dec. Window 22-31 Dec. Rules page still has no paper format (checked 11 Dec).",
+   "red": true
+  },
+  "T1": {
+   "status": "CANCELLED",
+   "note": " Moved to Feb pilot prep (Tatiana unavailable).",
+   "red": false,
+   "chart_only": true,
+   "title": "Parts inventory"
+  },
+  "T2": {
+   "status": "CANCELLED",
+   "note": " Moved to Feb pilot prep (Tatiana unavailable).",
+   "red": false,
+   "chart_only": true,
+   "title": "Approve parts list"
+  },
+  "T4": {
+   "status": "CANCELLED",
+   "note": " Moved to Feb pilot prep (Tatiana unavailable).",
+   "red": false,
+   "chart_only": true,
+   "title": "Manuals + register docs"
+  },
+  "T3": {
+   "status": "CANCELLED",
+   "note": " Moved to Feb pilot prep (Tatiana unavailable).",
+   "red": false,
+   "chart_only": true,
+   "title": "Order parts"
+  },
+  "TS": {
+   "status": "CANCELLED",
+   "note": " Moved to Feb pilot prep (Tatiana unavailable).",
+   "red": false,
+   "chart_only": true,
+   "title": "Inverter simulator"
+  },
+  "T5": {
+   "status": "CANCELLED",
+   "note": " Moved to Feb pilot prep (Tatiana unavailable).",
+   "red": false,
+   "chart_only": true,
+   "title": "Bench tests + install notes"
+  }
+ }
+}

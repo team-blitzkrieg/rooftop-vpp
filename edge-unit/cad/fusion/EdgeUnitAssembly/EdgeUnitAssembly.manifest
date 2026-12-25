@@ -1,0 +1,8 @@
+{
+  "autodeskProduct": "Fusion360",
+  "type": "script",
+  "author": "Rooftops to Power Plant team",
+  "description": {"": "Builds the Tier 1 Edge Unit assembly from the GrabCAD STEP files in edge-unit/cad/parts/step"},
+  "supportedOS": "windows|mac",
+  "editEnabled": true
+}

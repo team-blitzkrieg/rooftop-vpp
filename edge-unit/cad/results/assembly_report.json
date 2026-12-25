@@ -1,0 +1,530 @@
+{
+ "notes": [
+  "glands sit in the wall with no hole cut: their clash with the box is expected",
+  "not saved to cloud: 2 : InternalValidationError : id.size()"
+ ],
+ "box_outer_mm": [
+  240.0,
+  202.4,
+  165.3
+ ],
+ "box_inner_mm": {
+  "x": 216.0,
+  "y": 146.0,
+  "floor_z": 3.0,
+  "rim_z": 165.3
+ },
+ "boards": {
+  "Raspberry Pi 4": {
+   "size_mm": [
+    89.0,
+    58.4,
+    19.9
+   ],
+   "at_mm": [
+    17.0,
+    28.5,
+    12.0
+   ],
+   "fits_in_box": true
+  },
+  "RS485 isolated": {
+   "size_mm": [
+    86.3,
+    77.6,
+    27.8
+   ],
+   "at_mm": [
+    114.0,
+    28.5,
+    12.0
+   ],
+   "fits_in_box": true
+  },
+  "DS3231 RTC": {
+   "size_mm": [
+    44.8,
+    22.8,
+    13.6
+   ],
+   "at_mm": [
+    17.0,
+    114.1,
+    12.0
+   ],
+   "fits_in_box": true
+  }
+ },
+ "air_above_board_mm": {
+  "Raspberry Pi 4": 99.2,
+  "RS485 isolated": 89.5,
+  "DS3231 RTC": 92.9
+ },
+ "interference": [
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 327.0
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 327.0
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body2",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body3",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body4",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body5",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body6",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body7",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body8",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body9",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body10",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body11",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body12",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body13",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body14",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body15",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 1.1
+  },
+  {
+   "a": "Body1",
+   "b": "Body2",
+   "volume_mm3": 0.4
+  },
+  {
+   "a": "Body1",
+   "b": "Body3",
+   "volume_mm3": 0.4
+  },
+  {
+   "a": "Body1",
+   "b": "Body4",
+   "volume_mm3": 1.1
+  },
+  {
+   "a": "Body1",
+   "b": "Body5",
+   "volume_mm3": 0.4
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body2",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body3",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body4",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body5",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body6",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body7",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body8",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body9",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body10",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body11",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body12",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body13",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body14",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body15",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 21.0
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 0.7
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 0.7
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 1.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 6.8
+  },
+  {
+   "a": "Body1",
+   "b": "Body1",
+   "volume_mm3": 12.7
+  },
+  {
+   "a": "Body1",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body2",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body3",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body4",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body5",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body6",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body7",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body8",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body9",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body10",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body11",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body12",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body13",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body14",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body15",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body16",
+   "b": "Body17",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body2",
+   "b": "Body4",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body3",
+   "b": "Body4",
+   "volume_mm3": 0.1
+  },
+  {
+   "a": "Body1",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body2",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body3",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body4",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body5",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body6",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body7",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body8",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body9",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body10",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body11",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body12",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body13",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body14",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body15",
+   "b": "Body17",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body16",
+   "b": "Body17",
+   "volume_mm3": 0.2
+  },
+  {
+   "a": "Body1",
+   "b": "Body10",
+   "volume_mm3": 0.1
+  },
+  {
+   "a": "Body2",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body3",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body4",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body5",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body6",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body7",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body8",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body9",
+   "b": "Body10",
+   "volume_mm3": 0.0
+  },
+  {
+   "a": "Body2",
+   "b": "Body12",
+   "volume_mm3": 1.8
+  },
+  {
+   "a": "Body3",
+   "b": "Body12",
+   "volume_mm3": 1.8
+  },
+  {
+   "a": "Body4",
+   "b": "Body12",
+   "volume_mm3": 1.8
+  },
+  {
+   "a": "Body5",
+   "b": "Body12",
+   "volume_mm3": 1.8
+  },
+  {
+   "a": "Body6",
+   "b": "Body12",
+   "volume_mm3": 1.8
+  },
+  {
+   "a": "Body7",
+   "b": "Body12",
+   "volume_mm3": 1.8
+  },
+  {
+   "a": "Body1",
+   "b": "Body2",
+   "volume_mm3": 0.0
+  }
+ ]
+}
